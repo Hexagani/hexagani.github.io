@@ -193,23 +193,26 @@
 
     .project-media img {
       width: 100%;
-      max-height: 320px;
+      max-height: 340px;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #ffffff;
     }
 
+    /* Stacked full-width layout so all 30 tokens and full board display without cropping */
     .media-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       width: 100%;
     }
 
     .media-pair img {
-      max-height: 220px;
-      object-fit: cover;
+      width: 100%;
+      max-height: none;
+      height: auto;
+      object-fit: contain;
     }
 
     /* Visual Artifact 1: Visual How-To Guide */

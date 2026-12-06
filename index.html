@@ -215,6 +215,44 @@
       object-fit: contain;
     }
 
+    /* Side-by-Side Web App Preview Pair for Tall Full-Page Screenshots */
+    .web-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .web-preview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .web-preview-item img {
+      width: 100%;
+      height: 320px;
+      max-height: 320px;
+      object-fit: cover;
+      object-position: top center;
+      background: #110d1b;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .web-preview-item a:hover img {
+      transform: translateY(-2px);
+      border-color: var(--purple-light);
+    }
+
+    .web-preview-caption {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     /* Visual Artifact 1: Visual How-To Guide */
     .guide-artifact {
       width: 100%;
@@ -682,7 +720,7 @@
             <div class="specimen-row">
               <div class="swatch" style="background:#5b3e96; color:#fff;">#5B3E96<br/>Primary</div>
               <div class="swatch" style="background:#7c3aed; color:#fff;">#7C3AED<br/>Accent</div>
-              <div class="swatch" style="background:#a78bfa; color:#13101c;">#A78BFA<br/>Highlight</div>
+              <div class="swatch" style="background:#a78bfa; color:#13101c;">#A78bfa<br/>Highlight</div>
               <div class="swatch" style="background:#faf9fc; color:#13101c;">#FAF9FC<br/>Surface</div>
             </div>
             <div class="type-sample">
@@ -743,10 +781,23 @@
       <!-- PROJECT 4: LIVE WEB BUILDS & INTERACTIVE FRONT-END -->
       <article class="project-card">
         <div class="project-media">
-          <img src="images/codename-bts-preview.png" alt="Codename: BTS Live Responsive Web Build" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="project-placeholder" style="display:none;">
+          <div class="web-preview-grid" id="web-previews">
+            <div class="web-preview-item">
+              <a href="https://hexagani.github.io/Codename-BTS/" target="_blank" rel="noopener">
+                <img src="images/codename-bts.jpg" alt="Codename: BTS Live Responsive Web Build" onerror="document.getElementById('web-previews').style.display='none'; document.getElementById('web-fallback').style.display='block';" />
+              </a>
+              <span class="web-preview-caption">Codename: BTS</span>
+            </div>
+            <div class="web-preview-item">
+              <a href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">
+                <img src="images/eeveelution-dex.jpg" alt="Eeveelution-Dex Live Interactive Directory" onerror="document.getElementById('web-previews').style.display='none'; document.getElementById('web-fallback').style.display='block';" />
+              </a>
+              <span class="web-preview-caption">Eeveelution-Dex</span>
+            </div>
+          </div>
+          <div id="web-fallback" class="project-placeholder" style="display:none;">
             <strong>Live Interactive Web Builds (Codename: BTS &amp; Eeveelution-Dex)</strong>
-            <span>Drop a screenshot at <code>images/codename-bts-preview.png</code> or use the live buttons to test both deployed sites.</span>
+            <span>Upload <code>codename-bts.jpg</code> and <code>eeveelution-dex.jpg</code> into your <code>images/</code> folder or click the live buttons to explore both sites.</span>
           </div>
         </div>
         <div class="project-body">

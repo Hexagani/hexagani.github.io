@@ -1,31 +1,30 @@
-Hey, I'm Hex 💜 | Codename:Chaotix
+# Hey, I'm Hex 💜 | Codename:Chaotix
 
-Marketing & Brand Designer • UI/UX & Front-End Builder • Visual Systems & Operations Specialist
+**Marketing & Brand Designer • UI/UX Designer & Front-End Builder • Technical & Operations Specialist**
 
-I design and code scroll-stopping digital campaigns, brand systems, and responsive web experiences from scratch—combining a background in Game Design, Computer Science, and Psychology (Georgia State University) with real-world visual communication, small-business branding, and high-volume operations experience.
+I design and code responsive, interactive web experiences, performance marketing campaigns, and visual communication systems from scratch—combining a background in **Game Design, Computer Science, and Psychology** (Georgia State University) with real-world clinical, event, and operations experience.
 
-Featured Live Projects & Performance Campaigns
+---
 
-Empowered — Multi-Channel Performance Campaign (Ad → Email → Web) — End-to-end acquisition creative and responsive storefront built for a handmade wellness, crystal & candle brand—featuring 4:5 Meta feed ads, 9:16 safe-zone story cards, an 8-second kinetic Reel storyboard, and a responsive 600px/375px promotional email system.
+### Featured Live Projects & Portfolio Hub
 
-Marketing, Brand & Visual Systems Portfolio Hub — My central portfolio documenting the strategy and design rationale behind my multi-channel ad/email campaigns, brand guidelines, interactive deck templates, step-by-step visual onboarding guides, and custom cookie-jar reward token systems.
+* **[Codename:Chaotix Portfolio Hub & Visual Systems](https://hexagani.github.io/)** — My central portfolio site documenting the design rationale ("why") behind my multi-channel marketing campaigns, interactive front-end builds, and printable visual communication aids—including my custom cookie-jar reward token board, themed token sets, and "All Done" visual completion aid.
+* **[Empowered — Full-Funnel Ad, Email & Landing Page System](https://hexagani.github.io/empowered-campaign.html)** — Multi-channel performance campaign designed for small business brand **Empowered**, featuring 4:5 Meta feed ads, 9:16 safe-zone story creative, an 8-second kinetic Reel storyboard, and a responsive 600px/375px promotional email system.
+* **[Eeveelution Dex](https://hexagani.github.io/Eeveelution-Dex/)** — Mobile-first interactive 3D evolution companion featuring dual-mode `localStorage` tracking (Mainline Console vs. Pokémon GO), custom HTML5 Canvas 2D elemental particle simulations, touch/hover parity, and WCAG-aligned motion/focus controls.
+* **[Codename:BTS](https://hexagani.github.io/Codename-BTS/)** — Custom dark-mode fan hub and capsule merch storefront (`BTS × Codename:Chaotix`) built with dynamic JavaScript catalog filtering, persistent multi-tier `localStorage` engagement counters, and responsive mobile-first UI.
 
-Eeveelution Dex — Mobile-first interactive 3D evolution companion featuring dual-mode localStorage tracking (Mainline Console vs. Pokémon GO), custom HTML5 Canvas 2D elemental particle simulations, touch/hover parity, and WCAG-aligned motion/focus controls.
+---
 
-Codename:BTS — Custom dark-mode fan hub and capsule merch storefront (BTS × Codename:Chaotix) built with custom vector branding, dynamic JavaScript catalog filtering, persistent multi-tier localStorage engagement counters, and responsive mobile-first UI.
+### Toolkit & Core Skills
 
-Toolkit & Core Skills
+* **Marketing & Visual Design:** Meta Ads (4:5 Feed, 9:16 Story & Motion), Responsive Email Design, Wireframing, Interactive Prototyping, Visual Learning Aids, Figma, Canva, CapCut, Sketch, Framer, Adobe Illustrator, InDesign, Photoshop, After Effects
+* **Web & Programming:** HTML5, CSS3 (Grid, Flexbox, Custom Properties, 3D Transforms), Vanilla JavaScript (ES6+, Canvas 2D, `localStorage`), Python, C++ *(2nd Place — GSU Women in Tech C++ CTF)*
+* **3D & Digital Media:** Maya, Blender
+* **Operations & QA:** Edge-case debugging, cross-device responsive testing, process documentation, CRM/data validation, and high-volume client operations
 
-Marketing, Motion & Visual Design: Meta Ad Creative (4:5 & 9:16), Responsive Email Design, Brand Guidelines & Templates, Presentation Decks, Visual Learning Aids, Figma, Canva, CapCut, Adobe Illustrator, InDesign, Photoshop, After Effects, Sketch, Framer
+---
 
-Web & Programming: HTML5, CSS3 (Grid, Flexbox, Custom Properties, 3D Transforms), Vanilla JavaScript (ES6+, Canvas 2D, localStorage), Python, C++ (2nd Place — GSU Women in Tech C++ CTF)
+### Connect & Explore
 
-3D & Digital Media: Maya, Blender
-
-Operations & QA: Cross-device responsive testing, edge-case debugging, process documentation, CRM/data validation, and high-volume client operations
-
-Connect & Explore
-
-Live Portfolio: hexagani.github.io
-
-Open To: Remote roles in Marketing Design, Brand & Visual Design, UI/UX & Creative Web Development, and Client/Project Operations
+* **Main Portfolio Site:** [https://hexagani.github.io/](https://hexagani.github.io/)
+* **Open To:** Remote roles in Marketing & Brand Design, UI/UX Design, Creative Web Development, QA, Technical Support, and Client/Project Operations

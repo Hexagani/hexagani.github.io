@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erica Sanford | Brand, Visual Systems &amp; Web Portfolio</title>
+  <title>Erica Sanford | Marketing, Brand &amp; Visual Systems Portfolio</title>
   <style>
     :root {
       --bg: #0f0d15;
@@ -13,6 +13,7 @@
       --purple: #7c3aed;
       --purple-light: #a78bfa;
       --purple-deep: #5b3e96;
+      --crimson: #c81d4e;
       --text: #f3f1f8;
       --text-muted: #b6afc9;
       --accent-glow: rgba(124, 58, 237, 0.22);
@@ -22,11 +23,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
     }
 
     body {
@@ -48,29 +44,16 @@
     }
 
     .container {
-      width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding: 0 24px;
-      }
+      padding: 0 24px;
     }
 
     /* Header / Hero */
     header {
-      padding: 48px 0 36px;
+      padding: 64px 0 48px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at top right, var(--accent-glow), transparent 55%);
-    }
-
-    @media (min-width: 640px) {
-      header {
-        padding: 64px 0 48px;
-      }
     }
 
     .badge {
@@ -78,7 +61,7 @@
       background: rgba(124, 58, 237, 0.16);
       border: 1px solid rgba(167, 139, 250, 0.35);
       color: var(--purple-light);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -88,7 +71,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -96,25 +79,25 @@
     }
 
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       color: var(--text-muted);
-      max-width: 740px;
+      max-width: 760px;
       margin-bottom: 24px;
     }
 
     .hero-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       touch-action: manipulation;
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -149,12 +132,12 @@
 
     /* Section Headings */
     main {
-      padding: 40px 0 64px;
+      padding: 52px 0 72px;
     }
 
     .section-label {
       color: var(--purple-light);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -162,20 +145,19 @@
     }
 
     .section-title {
-      font-size: clamp(1.4rem, 4vw, 1.65rem);
+      font-size: 1.65rem;
       font-weight: 700;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     /* Project Cards */
     .projects-grid {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 40px;
     }
 
     .project-card {
-      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -185,35 +167,22 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
-    /* Prevent CSS Grid children from overflowing narrow viewports */
-    .project-card > * {
-      min-width: 0;
-    }
-
     @media (max-width: 860px) {
       .project-card {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
     }
 
     .project-media {
       background: var(--surface-elevated);
       border-right: 1px solid var(--border);
-      padding: 16px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      min-height: 240px;
-    }
-
-    @media (min-width: 640px) {
-      .project-media {
-        padding: 24px;
-        gap: 16px;
-        min-height: 300px;
-      }
+      gap: 16px;
+      min-height: 300px;
     }
 
     @media (max-width: 860px) {
@@ -225,11 +194,11 @@
 
     .project-media img {
       width: 100%;
-      max-height: 340px;
+      max-height: 360px;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #13101c;
     }
 
     .media-pair {
@@ -244,52 +213,114 @@
       max-height: none;
       height: auto;
       object-fit: contain;
+      background: #ffffff;
     }
 
-    /* Side-by-Side Web App Preview Pair */
-    .web-preview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* Project 01 Screenshots + Fallback Card */
+    .campaign-artifact {
       width: 100%;
-    }
-
-    .web-preview-item {
-      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 12px;
     }
 
-    .web-preview-item img {
+    .campaign-shots {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       width: 100%;
-      height: 260px;
-      max-height: 260px;
+    }
+
+    .campaign-shots img {
+      width: 100%;
+      max-height: 290px;
       object-fit: cover;
       object-position: top center;
-      background: #110d1b;
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .ad-mini-preview {
+      border-radius: 14px;
+      padding: 20px;
+      background: linear-gradient(145deg, #c81d4e 0%, #6d1b7b 55%, #2b0f4c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .ad-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ad-mini-brand {
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .ad-mini-badge {
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .ad-mini-preview h4 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .ad-mini-preview p {
+      font-size: 0.82rem;
+      color: #fce7f3;
+      margin-bottom: 14px;
+    }
+
+    .ad-mini-cta {
+      display: inline-block;
+      background: #ffffff;
+      color: #5b1468;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+
+    .funnel-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .funnel-step {
+      background: #13101c;
+      border: 1px solid #352c52;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    @media (min-width: 640px) {
-      .web-preview-item img {
-        height: 320px;
-        max-height: 320px;
-      }
-    }
-
-    .web-preview-item a:hover img {
-      transform: translateY(-2px);
-      border-color: var(--purple-light);
-    }
-
-    .web-preview-caption {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      padding: 10px 10px;
       text-align: center;
+    }
+
+    .funnel-step strong {
+      display: block;
+      font-size: 0.76rem;
+      color: #ff8fb1;
+      margin-bottom: 2px;
+    }
+
+    .funnel-step span {
+      font-size: 0.71rem;
+      color: #d0c9e2;
     }
 
     /* Visual Artifact 1: Visual How-To Guide */
@@ -298,7 +329,7 @@
       background: #faf9fc;
       color: #1c1926;
       border-radius: 12px;
-      padding: 14px;
+      padding: 18px;
       border: 1px solid #dfd8f0;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
@@ -307,17 +338,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
       border-bottom: 2px solid #ede9fe;
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .guide-header span.guide-tag {
       background: #5b3e96;
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 4px;
@@ -326,7 +355,7 @@
     }
 
     .guide-header strong {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #2e1d52;
     }
 
@@ -361,13 +390,9 @@
       margin-top: 2px;
     }
 
-    .step-text {
-      min-width: 0;
-    }
-
     .step-text strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #1f1635;
       margin-bottom: 2px;
     }
@@ -385,45 +410,36 @@
       background: #13101c;
       border: 1px solid #352c52;
       border-radius: 12px;
-      padding: 14px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    /* 2x2 on narrow phones, 4-across on wider screens */
     .specimen-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      width: 100%;
-    }
-
-    @media (min-width: 480px) {
-      .specimen-row {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
     }
 
     .swatch {
       border-radius: 8px;
-      padding: 9px 6px;
+      padding: 10px 8px;
       font-size: 0.7rem;
       font-weight: 700;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow-wrap: break-word;
     }
 
     .type-sample {
       background: #1d182b;
       border-radius: 8px;
-      padding: 12px;
+      padding: 12px 14px;
       border-left: 3px solid #7c3aed;
     }
 
     .type-sample .kicker {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #a78bfa;
@@ -431,7 +447,7 @@
     }
 
     .type-sample .headline {
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
       margin: 2px 0;
@@ -448,14 +464,14 @@
       background: #13101c;
       border: 1px solid #352c52;
       border-radius: 12px;
-      padding: 14px;
+      padding: 18px;
     }
 
     .slide-canvas {
       background: linear-gradient(135deg, #24193d 0%, #161224 100%);
       border: 1px solid #43346b;
       border-radius: 10px;
-      padding: 16px;
+      padding: 20px;
       min-height: 175px;
       display: flex;
       flex-direction: column;
@@ -465,11 +481,11 @@
 
     .slide-pill {
       display: inline-block;
-      max-width: 100%;
-      font-size: 0.66rem;
+      width: fit-content;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       background: rgba(167, 139, 250, 0.18);
       color: #c4b5fd;
       padding: 3px 9px;
@@ -478,7 +494,7 @@
     }
 
     .slide-canvas h4 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: #ffffff;
       margin-bottom: 6px;
     }
@@ -495,10 +511,8 @@
       padding-top: 10px;
       border-top: 1px solid rgba(167, 139, 250, 0.22);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 6px 12px;
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       color: #a78bfa;
       font-weight: 600;
     }
@@ -507,7 +521,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
     .deck-dots {
@@ -540,7 +553,7 @@
       color: #f3f1f8;
       border: 1px solid #3d335c;
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
@@ -552,7 +565,7 @@
 
     .project-placeholder {
       width: 100%;
-      padding: 20px 14px;
+      padding: 24px 18px;
       border: 1.5px dashed rgba(167, 139, 250, 0.45);
       border-radius: 12px;
       text-align: center;
@@ -562,32 +575,24 @@
     .project-placeholder strong {
       display: block;
       color: var(--purple-light);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-bottom: 4px;
     }
 
     .project-placeholder span {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .project-body {
-      padding: 20px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-    }
-
-    @media (min-width: 640px) {
-      .project-body {
-        padding: 32px;
-      }
     }
 
     .project-kicker {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -596,22 +601,15 @@
     }
 
     .project-body h3 {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 700;
       margin-bottom: 12px;
       color: #ffffff;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 640px) {
-      .project-body h3 {
-        font-size: 1.35rem;
-      }
     }
 
     .project-body p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       margin-bottom: 14px;
     }
 
@@ -621,7 +619,7 @@
     }
 
     .case-details li {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       color: var(--text);
       padding-left: 16px;
       position: relative;
@@ -647,7 +645,7 @@
       background: rgba(124, 58, 237, 0.14);
       color: var(--purple-light);
       border: 1px solid rgba(167, 139, 250, 0.25);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
@@ -665,7 +663,7 @@
       padding: 32px 0 48px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -673,10 +671,10 @@
 
   <header>
     <div class="container">
-      <div class="badge">Brand Systems &bull; Illustration &bull; Visual Communication</div>
+      <div class="badge">Performance Marketing &bull; Brand Systems &bull; Web &amp; Motion</div>
       <h1>Erica Sanford</h1>
       <p class="subtitle">
-        Brand &amp; Visual Designer blending expressive illustration systems, clear step-by-step communication, and responsive web execution&mdash;turning complex workflows into warm, approachable experiences.
+        Marketing &amp; Brand Designer building scroll-stopping Meta ad creative, responsive email systems, visual communication guides, and high-converting web experiences for consumer and small-business brands.
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#case-studies">Explore Case Studies &darr;</a>
@@ -689,11 +687,75 @@
 
   <main id="case-studies" class="container">
     <div class="section-label">Selected Work</div>
-    <h2 class="section-title">Brand Systems, Visual Guides, Illustration &amp; Web Builds</h2>
+    <h2 class="section-title">Performance Campaigns, Brand Systems &amp; Interactive Web Builds</h2>
 
     <div class="projects-grid">
 
-      <!-- PROJECT 1: LOW-TEXT ILLUSTRATION & REWARD SYSTEM -->
+      <!-- PROJECT 01: EMPOWERED MULTI-CHANNEL PERFORMANCE CAMPAIGN -->
+      <article class="project-card">
+        <div class="project-media">
+          <div class="campaign-artifact">
+            <!-- Renders your uploaded screenshots from images/ automatically if present -->
+            <div class="campaign-shots" id="campaignShots">
+              <img src="images/empowered-meta-ads.png" alt="Empowered Meta Ad Creative Suite (4:5 Feed, 9:16 Story & Motion)" onerror="this.style.display='none'; checkCampaignFallback();" />
+              <img src="images/empowered-email-responsive.png" alt="Empowered Responsive Desktop & Mobile Email Campaign" onerror="this.style.display='none'; checkCampaignFallback();" />
+            </div>
+
+            <!-- Fallback / Companion Funnel Card -->
+            <div class="ad-mini-preview" id="campaignFallbackCard">
+              <div class="ad-mini-top">
+                <span class="ad-mini-brand">Empowered</span>
+                <span class="ad-mini-badge">Meta 4:5 + 9:16 + Motion</span>
+              </div>
+              <h4>Good Energy, Delivered to Your Door.</h4>
+              <p>Hand-poured candles, rose quartz &amp; amethyst bracelets, and everyday hair essentials crafted for daily self-care rituals.</p>
+              <a class="ad-mini-cta" href="empowered-campaign.html" target="_blank" rel="noopener">Open Interactive Specimens &rarr;</a>
+            </div>
+
+            <div class="funnel-strip">
+              <div class="funnel-step">
+                <strong>01 &bull; Meta Ads</strong>
+                <span>4:5 Feed, 9:16 Story &amp; 8s Motion</span>
+              </div>
+              <div class="funnel-step">
+                <strong>02 &bull; Email</strong>
+                <span>600px Desktop &amp; 375px Stack</span>
+              </div>
+              <div class="funnel-step">
+                <strong>03 &bull; Web</strong>
+                <span>Live Tabbed Storefront</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-kicker">01 &bull; Multi-Channel Performance Campaign (Meta Ads, Email &amp; Web)</div>
+            <h3>Empowered: Full-Funnel Ad, Email &amp; Landing Page System</h3>
+            <p>
+              End-to-end digital campaign and live website built for Krissy's small business (<strong>Empowered</strong>)—unifying Meta acquisition creative, responsive promotional emails, and a mobile-first storefront around one bold red-and-purple visual system.
+            </p>
+            <ul class="case-details">
+              <li><strong>Meta Ad Suite (Static &amp; Motion):</strong> Designed 4:5 feed ads, 9:16 safe-zone story cards, and an 8-second kinetic Reel storyboard engineered with thumb-stopping hooks and clear CTA hierarchy.</li>
+              <li><strong>Responsive Email Architecture:</strong> Built a scannable 600px/375px promotional email system featuring a 3-column product grid that collapses cleanly to single-column mobile cards plus a quick stone-benefits legend.</li>
+              <li><strong>Connected Web Experience:</strong> Coded and deployed the live multi-tab storefront on GitHub Pages so shoppers move seamlessly from social ad to product browsing.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Meta Ads (4:5 &amp; 9:16)</span>
+              <span class="tag">Responsive Email</span>
+              <span class="tag">CapCut &amp; Motion</span>
+              <span class="tag">Figma &amp; HTML/CSS</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="empowered-campaign.html" target="_blank" rel="noopener">View Live Ad &amp; Email Page &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 02: LOW-TEXT ILLUSTRATION & REWARD SYSTEM -->
       <article class="project-card">
         <div class="project-media">
           <div class="media-pair">
@@ -702,12 +764,12 @@
           </div>
           <div id="token-fallback" class="project-placeholder" style="display:none;">
             <strong>Cookie Jar Token Board &amp; 30-Piece Token Library</strong>
-            <span>Save your board and token images in an <code>images/</code> folder as <code>token-board.jpg</code> and <code>character-tokens.jpg</code>.</span>
+            <span>Check that <code>token-board.jpg</code> and <code>character-tokens.jpg</code> are inside your <code>images/</code> folder.</span>
           </div>
         </div>
         <div class="project-body">
           <div>
-            <div class="project-kicker">01 &bull; Illustration Systems &amp; Gamified Reward Moments</div>
+            <div class="project-kicker">02 &bull; Illustration Systems &amp; Gamified Visual Design</div>
             <h3>Visual Token Economy &amp; Reward Collection System</h3>
             <p>
               A friendly, low-text visual progress board and 30-piece modular token library designed to help early learners (ages 3&ndash;5) track milestones and celebrate progress without heavy text instructions.
@@ -722,14 +784,14 @@
             <div class="tags">
               <span class="tag">Adobe Illustrator</span>
               <span class="tag">Illustration Systems</span>
-              <span class="tag">Low-Text UX</span>
-              <span class="tag">Reward Moments</span>
+              <span class="tag">Visual Hierarchy</span>
+              <span class="tag">Asset Libraries</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- PROJECT 2: STEP-BY-STEP VISUAL HOW-TO GUIDES -->
+      <!-- PROJECT 03: STEP-BY-STEP VISUAL HOW-TO GUIDES -->
       <article class="project-card">
         <div class="project-media">
           <div class="guide-artifact" aria-label="Sample Visual Step-by-Step User Guide">
@@ -764,7 +826,7 @@
         </div>
         <div class="project-body">
           <div>
-            <div class="project-kicker">02 &bull; Visual How-To Guides &amp; Consumer Clarity</div>
+            <div class="project-kicker">03 &bull; Visual How-To Guides &amp; Conversion Clarity</div>
             <h3>Step-by-Step Visual Onboarding &amp; Portal Guides</h3>
             <p>
               Plain-English, visually structured quick-start guides created to help everyday users complete multi-step digital tasks—originally developed for 300+ student housing residents and adapted here for consumer benefit workflows.
@@ -777,15 +839,15 @@
           <div>
             <div class="tags">
               <span class="tag">Adobe InDesign</span>
-              <span class="tag">Visual Hierarchy</span>
-              <span class="tag">Onboarding Guides</span>
-              <span class="tag">Accessible Copy</span>
+              <span class="tag">Canva Templates</span>
+              <span class="tag">Onboarding UX</span>
+              <span class="tag">Conversion Copy</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- PROJECT 3: BRAND SYSTEM, TEMPLATES & PRESENTATION DECKS -->
+      <!-- PROJECT 04: BRAND SYSTEM, TEMPLATES & PRESENTATION DECKS -->
       <article class="project-card">
         <div class="project-media">
           <div class="brand-specimen">
@@ -829,7 +891,7 @@
         </div>
         <div class="project-body">
           <div>
-            <div class="project-kicker">03 &bull; Brand Guidelines, Templates &amp; Presentation Design</div>
+            <div class="project-kicker">04 &bull; Brand Guidelines, Templates &amp; Presentation Design</div>
             <h3>Modular Brand Identity &amp; Presentation Deck System</h3>
             <p>
               End-to-end brand kit architecture and presentation templates built to keep marketing campaigns, partner decks, and event collateral unified across print and digital touchpoints.
@@ -843,38 +905,27 @@
             <div class="tags">
               <span class="tag">Brand Guidelines</span>
               <span class="tag">Presentation Design</span>
-              <span class="tag">Canva Templates</span>
+              <span class="tag">Figma Systems</span>
               <span class="tag">Adobe Photoshop</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- PROJECT 4: LIVE WEB BUILDS & INTERACTIVE FRONT-END -->
+      <!-- PROJECT 05: LIVE WEB BUILDS & INTERACTIVE FRONT-END -->
       <article class="project-card">
         <div class="project-media">
-          <div class="web-preview-grid" id="web-previews">
-            <div class="web-preview-item">
-              <a href="https://hexagani.github.io/Codename-BTS/" target="_blank" rel="noopener">
-                <img src="images/codename-bts.jpg" alt="Codename: BTS Live Responsive Web Build" onerror="document.getElementById('web-previews').style.display='none'; document.getElementById('web-fallback').style.display='block';" />
-              </a>
-              <span class="web-preview-caption">Codename: BTS</span>
+          <div class="brand-specimen" style="text-align:left;">
+            <div class="type-sample" style="border-left-color:#a78bfa;">
+              <div class="kicker">Live Deployed Web Applications</div>
+              <div class="headline">Responsive Front-End &amp; Custom Vector Branding</div>
+              <div class="micro">Built with semantic HTML5, CSS Flexbox/Grid, Canvas 2D, and vanilla JavaScript—tested across desktop and mobile viewports.</div>
             </div>
-            <div class="web-preview-item">
-              <a href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">
-                <img src="images/eeveelution-dex.jpg" alt="Eeveelution-Dex Live Interactive Directory" onerror="document.getElementById('web-previews').style.display='none'; document.getElementById('web-fallback').style.display='block';" />
-              </a>
-              <span class="web-preview-caption">Eeveelution-Dex</span>
-            </div>
-          </div>
-          <div id="web-fallback" class="project-placeholder" style="display:none;">
-            <strong>Live Interactive Web Builds (Codename: BTS &amp; Eeveelution-Dex)</strong>
-            <span>Upload <code>codename-bts.jpg</code> and <code>eeveelution-dex.jpg</code> into your <code>images/</code> folder or click the live buttons to explore both sites.</span>
           </div>
         </div>
         <div class="project-body">
           <div>
-            <div class="project-kicker">04 &bull; Interactive Web Design &amp; Custom Vector Branding</div>
+            <div class="project-kicker">05 &bull; Interactive Web Design &amp; Custom Vector Branding</div>
             <h3>Live Responsive Web Experiences &amp; Digital Storefronts</h3>
             <p>
               Two live, mobile-responsive web builds demonstrating custom vector emblem design, color psychology, dynamic filtering, and interactive UI states from concept to deployment.
@@ -887,7 +938,7 @@
           <div>
             <div class="tags">
               <span class="tag">HTML5 / CSS3 / JS</span>
-              <span class="tag">Framer &amp; Figma</span>
+              <span class="tag">Figma &amp; Prototyping</span>
               <span class="tag">Vector Branding</span>
               <span class="tag">Responsive Layout</span>
             </div>
@@ -904,11 +955,27 @@
 
   <footer>
     <div class="container">
-      <p>Erica Sanford &bull; Available for Remote Contract Roles (12pm&ndash;5pm ET Overlap) &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
+      <p>Erica Sanford &bull; Marketing, Brand &amp; Visual Designer &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
     </div>
   </footer>
 
   <script>
+    function checkCampaignFallback() {
+      const imgs = document.querySelectorAll("#campaignShots img");
+      const anyVisible = Array.from(imgs).some(img => img.style.display !== "none");
+      if (anyVisible) {
+        document.getElementById("campaignFallbackCard").style.display = "none";
+      }
+    }
+
+    window.addEventListener("load", () => {
+      const imgs = document.querySelectorAll("#campaignShots img");
+      const loadedCount = Array.from(imgs).filter(img => img.complete && img.naturalWidth > 0).length;
+      if (loadedCount > 0) {
+        document.getElementById("campaignFallbackCard").style.display = "none";
+      }
+    });
+
     const slides = [
       {
         pill: "Slide 01 / 03 • Narrative Hook",

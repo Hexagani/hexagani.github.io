@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empowered — Multi-Channel Performance Campaign Specimens</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f0d15;
+      color: #f3f1f8;
+      padding: 40px 24px 72px;
+      line-height: 1.5;
+    }
+
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid #2f2847;
+      padding-bottom: 24px;
+    }
+
+    .page-header span {
+      display: inline-block;
+      background: rgba(200, 29, 78, 0.18);
+      border: 1px solid rgba(200, 29, 78, 0.45);
+      color: #ff8fb1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      color: #b6afc9;
+      font-size: 0.98rem;
+    }
+
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e2d9f3;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: #a99fc2;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    /* =========================================================
+       1. META AD SET (4:5 FEED + 9:16 STORY + MOTION KEYFRAME)
+       ========================================================= */
+    .ads-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    /* 4:5 Feed Ad (Scaled 400 x 500 = 1080 x 1350 ratio) */
+    .ad-feed {
+      width: 400px;
+      height: 500px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #c81d4e 0%, #6d1b7b 52%, #2b0f4c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      position: relative;
+    }
+
+    .ad-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, #ffd1e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ad-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .ad-product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .ad-tile {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .ad-tile .icon {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .ad-tile strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+
+    .ad-tile span {
+      font-size: 0.72rem;
+      color: #f4d9e6;
+    }
+
+    .ad-copy h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .ad-copy p {
+      font-size: 0.86rem;
+      color: #f8e6ef;
+      margin-bottom: 16px;
+    }
+
+    .ad-cta {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      color: #5b1468;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 9:16 Story Ad (Scaled 315 x 560 = 1080 x 1920 ratio) */
+    .ad-story {
+      width: 315px;
+      height: 560px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #320e54 0%, #8e1959 55%, #c81d4e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 42px 22px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .story-safe-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .story-header {
+      text-align: center;
+    }
+
+    .story-header .brand-wordmark {
+      font-size: 1.35rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .story-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .story-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-card {
+      background: rgba(20, 10, 32, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .story-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff4d79, #8b5cf6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .story-card strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #ffffff;
+    }
+
+    .story-card span {
+      font-size: 0.73rem;
+      color: #f3d5e4;
+    }
+
+    .story-cta-pill {
+      background: #ffffff;
+      color: #8e1959;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Animated Motion Preview Card (CSS Kinetic Loop Simulation) */
+    .ad-motion {
+      width: 315px;
+      height: 560px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #170b29;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .motion-stage {
+      flex: 1;
+      margin: 14px 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c81d4e, #5b21b6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      animation: pulseGlow 3.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.02); filter: brightness(1.12); }
+    }
+
+    .motion-stage .kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .motion-stage h4 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .motion-stage p {
+      font-size: 0.82rem;
+      color: #fce7f3;
+    }
+
+    .timeline-bar {
+      background: #26183d;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.72rem;
+      color: #d8b4fe;
+    }
+
+    .timeline-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #3b265e;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, #ff4d79, #a855f7);
+      animation: scrub 4s infinite linear;
+    }
+
+    @keyframes scrub {
+      0% { width: 10%; }
+      100% { width: 100%; }
+    }
+
+    /* =========================================================
+       2. RESPONSIVE PROMOTIONAL EMAIL (DESKTOP 600px + MOBILE 360px)
+       ========================================================= */
+    .email-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .email-desktop {
+      width: 600px;
+      max-width: 100%;
+      background: #ffffff;
+      color: #1e162b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid #352c52;
+    }
+
+    .email-mobile {
+      width: 340px;
+      max-width: 100%;
+      background: #ffffff;
+      color: #1e162b;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 4px solid #2b2342;
+    }
+
+    .email-meta-bar {
+      background: #f3effa;
+      padding: 10px 16px;
+      font-size: 0.74rem;
+      color: #4c3d69;
+      border-bottom: 1px solid #e2daf0;
+    }
+
+    .email-nav {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f0ebf8;
+    }
+
+    .email-logo {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #c81d4e, #6d28d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .email-links {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #5b3e96;
+      display: flex;
+      gap: 14px;
+    }
+
+    .email-hero {
+      background: linear-gradient(135deg, #c81d4e 0%, #5b21b6 100%);
+      color: #ffffff;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .email-hero h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .email-hero p {
+      font-size: 0.88rem;
+      color: #fce7f3;
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+
+    .email-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #6d28d9;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 11px 22px;
+      border-radius: 8px;
+    }
+
+    .email-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 22px 24px;
+    }
+
+    .email-grid-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+    }
+
+    .email-product {
+      background: #faf7fc;
+      border: 1px solid #ebe3f7;
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .email-product strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #2b1847;
+      margin-bottom: 4px;
+    }
+
+    .email-product span {
+      display: block;
+      font-size: 0.76rem;
+      color: #61537a;
+      margin-bottom: 8px;
+    }
+
+    .email-product .price-link {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #c81d4e;
+    }
+
+    .crystal-strip {
+      margin: 0 24px 20px;
+      background: #f5f0ff;
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #362454;
+    }
+
+    .email-footer {
+      background: #1b1429;
+      color: #b6afc9;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="page-header">
+      <span>Performance Marketing Campaign &bull; Client: Empowered</span>
+      <h1>Ad &rarr; Email &rarr; Landing Page Creative System</h1>
+      <p>Multi-channel campaign assets designed for Krissy's handmade wellness, crystal &amp; candle shop—translating the brand's red-and-purple palette into high-converting Meta ads and responsive emails.</p>
+    </div>
+
+    <!-- SECTION 1: META AD SUITE -->
+    <div class="section-block">
+      <h2 class="section-heading">01 &bull; Meta Ad Creative Suite (4:5 Feed, 9:16 Story &amp; 8s Motion Cut)</h2>
+      <p class="section-sub">Designed with platform safe-zones, bold thumb-stopping hooks, and direct conversion CTAs.</p>
+
+      <div class="ads-row">
+        <!-- 4:5 Feed Ad -->
+        <div class="ad-feed">
+          <div class="ad-top-row">
+            <span class="brand-wordmark">Empowered</span>
+            <span class="ad-pill">4:5 Feed Ad</span>
+          </div>
+
+          <div class="ad-product-grid">
+            <div class="ad-tile">
+              <span class="icon">&#128367;</span>
+              <strong>Soy Candles</strong>
+              <span>Small-batch scents</span>
+            </div>
+            <div class="ad-tile">
+              <span class="icon">&#128142;</span>
+              <strong>Crystal Pieces</strong>
+              <span>Rose Quartz &amp; Citrine</span>
+            </div>
+            <div class="ad-tile">
+              <span class="icon">&#10024;</span>
+              <strong>Bracelets</strong>
+              <span>Amethyst &amp; Tiger Eye</span>
+            </div>
+            <div class="ad-tile">
+              <span class="icon">&#127872;</span>
+              <strong>Hair Essentials</strong>
+              <span>Everyday statement sets</span>
+            </div>
+          </div>
+
+          <div class="ad-copy">
+            <h2>Good Energy, Delivered to Your Door.</h2>
+            <p>Hand-poured candles, genuine crystal bracelets &amp; self-care essentials crafted to elevate your daily ritual.</p>
+            <div class="ad-cta">Shop the Collection &rarr;</div>
+          </div>
+        </div>
+
+        <!-- 9:16 Story Ad -->
+        <div class="ad-story">
+          <span class="story-safe-tag">9:16 Safe-Zone Layout</span>
+          <div class="story-header">
+            <span class="brand-wordmark">Empowered</span>
+            <h3>3 Reasons Shoppers Love Empowered</h3>
+          </div>
+
+          <div class="story-cards">
+            <div class="story-card">
+              <div class="story-badge">01</div>
+              <div>
+                <strong>Genuine Crystals &amp; Stones</strong>
+                <span>Rose quartz, amethyst, citrine &amp; tiger stone</span>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-badge">02</div>
+              <div>
+                <strong>Hand-Poured Candles</strong>
+                <span>Cozy, room-filling scents made in small batches</span>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-badge">03</div>
+              <div>
+                <strong>Hair &amp; Bracelet Bundles</strong>
+                <span>Bold, wearable pieces priced under $35</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-cta-pill">Tap to Browse Empowered &uarr;</div>
+        </div>
+
+        <!-- Animated Motion Ad Storyboard / Preview -->
+        <div class="ad-motion">
+          <div class="ad-top-row">
+            <span class="brand-wordmark">Empowered</span>
+            <span class="ad-pill">8s Reel Motion</span>
+          </div>
+
+          <div class="motion-stage">
+            <span class="kicker">Beat 1 &bull; 0:00&ndash;0:02 Hook</span>
+            <h4>Need a Daily Energy Reset?</h4>
+            <p>Kinetic zoom on glowing candle + crystal bracelets &rarr; fast 0.8s product cuts &rarr; pulsing CTA end card.</p>
+          </div>
+
+          <div class="timeline-bar">
+            <div style="display:flex; justify-content:space-between;">
+              <span>CapCut / After Effects Timeline</span>
+              <span>00:08.00</span>
+            </div>
+            <div class="timeline-track">
+              <div class="timeline-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: RESPONSIVE EMAIL CAMPAIGN -->
+    <div class="section-block">
+      <h2 class="section-heading">02 &bull; Responsive Promotional Email (600px Desktop + Mobile Stack)</h2>
+      <p class="section-sub">Engineered for scannable hierarchy, single-column mobile collapse, and high-contrast thumb CTAs.</p>
+
+      <div class="email-showcase">
+        <!-- Desktop Email -->
+        <div class="email-desktop">
+          <div class="email-meta-bar">
+            <strong>Subject:</strong> &#10024; New Drops: Candles, Crystals &amp; Everyday Self-Care &nbsp;|&nbsp; <strong>Preheader:</strong> Hand-poured candles &amp; genuine stones under $35
+          </div>
+          <div class="email-nav">
+            <span class="email-logo">Empowered</span>
+            <div class="email-links">
+              <span>Candles</span>
+              <span>Crystals</span>
+              <span>Bracelets</span>
+              <span>Hair</span>
+            </div>
+          </div>
+          <div class="email-hero">
+            <h3>Elevate Your Everyday Ritual</h3>
+            <p>From calming rose quartz bracelets to hand-poured candles, explore small-batch pieces made to bring bold energy into your space.</p>
+            <span class="email-btn">Shop New Arrivals &rarr;</span>
+          </div>
+          <div class="email-grid-3">
+            <div class="email-product">
+              <strong>Signature Candles</strong>
+              <span>Warm, room-filling scents</span>
+              <span class="price-link">$18 &bull; Shop &rarr;</span>
+            </div>
+            <div class="email-product">
+              <strong>Crystal Bracelets</strong>
+              <span>Amethyst, Citrine &amp; Rose Quartz</span>
+              <span class="price-link">$15 &bull; Shop &rarr;</span>
+            </div>
+            <div class="email-product">
+              <strong>Hair &amp; Style Sets</strong>
+              <span>Everyday statement accessories</span>
+              <span class="price-link">$12 &bull; Shop &rarr;</span>
+            </div>
+          </div>
+          <div class="crystal-strip">
+            <strong>Quick Stone Guide:</strong> Rose Quartz (Calm &amp; Self-Love) &bull; Citrine (Focus &amp; Joy) &bull; Tiger Stone (Confidence &amp; Grounding)
+          </div>
+          <div class="email-footer">
+            Empowered Handmade Goods &bull; Custom Orders &amp; Bundles Available Online &bull; Unsubscribe
+          </div>
+        </div>
+
+        <!-- Mobile Email -->
+        <div class="email-mobile">
+          <div class="email-meta-bar">
+            <strong>Mobile View (375px Responsive Stack)</strong>
+          </div>
+          <div class="email-nav">
+            <span class="email-logo">Empowered</span>
+            <span style="font-size:0.75rem; font-weight:700; color:#6d28d9;">Shop All &rarr;</span>
+          </div>
+          <div class="email-hero" style="padding:22px 18px;">
+            <h3 style="font-size:1.25rem;">Elevate Your Everyday Ritual</h3>
+            <p style="font-size:0.8rem;">Hand-poured candles &amp; genuine crystal pieces made to brighten your routine.</p>
+            <span class="email-btn" style="width:100%; text-align:center;">Shop New Arrivals</span>
+          </div>
+          <div class="email-grid-1">
+            <div class="email-product" style="display:flex; justify-content:space-between; align-items:center; text-align:left;">
+              <div>
+                <strong>Signature Candles</strong>
+                <span style="margin:0;">Small-batch scents</span>
+              </div>
+              <span class="price-link">$18 &rarr;</span>
+            </div>
+            <div class="email-product" style="display:flex; justify-content:space-between; align-items:center; text-align:left;">
+              <div>
+                <strong>Crystal Bracelets</strong>
+                <span style="margin:0;">Rose Quartz &amp; Citrine</span>
+              </div>
+              <span class="price-link">$15 &rarr;</span>
+            </div>
+          </div>
+          <div class="email-footer">
+            Empowered &bull; Mobile-First Email System
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -630,4 +630,748 @@
 
     .swatch-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .color-pill {
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 16px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(42, 24, 59, 0.08);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .color-pill:hover { transform: translateY(-4px) rotate(-1deg); }
+
+    .copy-toast {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #9333ea;
+      min-height: 20px;
+    }
+
+    /* Modals (Process + Full-View Image Lightbox) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 24, 59, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 3px solid var(--purple-soft);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      position: relative;
+      text-align: left;
+    }
+
+    .modal-card.lightbox-card {
+      max-width: 900px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fffaf5;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #faf5ff;
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-card h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      padding-right: 36px;
+    }
+
+    .process-row {
+      background: #faf5ff;
+      border-left: 4px solid var(--purple);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .process-row strong {
+      color: #6b21a8;
+    }
+
+    footer {
+      border-top: 2px dashed var(--border);
+      padding: 28px 0 44px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    footer a { color: var(--purple); font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="container">
+      <div class="nav-inner">
+        <span class="brand-tag">Hex &bull; Product &amp; Visual Design</span>
+        <div class="nav-links">
+          <a class="btn-playful" href="index.html">&larr; Main Portfolio</a>
+          <a class="btn-playful primary" href="mailto:esanford1412@gmail.com">Say Hi!</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="pill-sticker">Color Outside the Lines &bull; Playful UX &amp; Code</span>
+      <h1>Designing Products That Feel <span class="rainbow-word">Bright, Creative &amp; Fun</span></h1>
+      <p>
+        From low-text learning aids and wireframes to bold storefronts and interactive mini-games—here’s the playful side of how I build.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-playful primary" href="#arcade">Play Mini-Game 👀</a>
+        <a class="btn-playful" href="#work">Explore Work &darr;</a>
+        <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="open-to-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to Remote UI/UX, Creative Web Dev &amp; Ops Roles
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- DAY IN THE LIFE AS A RBT ANIMATION -->
+    <div class="rbt-card-wrap">
+      <div class="chase-stage" aria-label="Day in the life as a RBT animation">
+        <span class="chase-label">Day in the life as a RBT😭</span>
+
+        <div class="rbt-actor rbt-kid">
+          <div class="speech-bubble kid-bubble-1">I want to go to the gym</div>
+          <div class="speech-bubble kid-bubble-2">Girl, I said gym!</div>
+          <span class="rbt-emoji" aria-hidden="true">🧒🏾</span>
+        </div>
+
+        <div class="rbt-actor rbt-adult">
+          <div class="speech-bubble adult-bubble">It's not our gym time fren</div>
+          <span class="rbt-emoji" aria-hidden="true">👩🏾</span>
+        </div>
+
+        <div class="bonk-burst" aria-hidden="true">BONK! 💫</div>
+
+        <div class="rbt-purple-banner">
+          <span class="rbt-caption">These kids are gonna be the death of me lawddd!!</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="work" class="filter-strip" role="group" aria-label="Filter projects by style">
+      <button class="filter-chip active" data-filter="all" type="button">All Vibes</button>
+      <button class="filter-chip" data-filter="illustration" type="button">Illustration &amp; UX</button>
+      <button class="filter-chip" data-filter="web" type="button">Interactive Web</button>
+      <button class="filter-chip" data-filter="branding" type="button">Brands &amp; Storefronts</button>
+    </div>
+
+    <section class="showcase-grid" id="showcase-grid">
+      <!-- Card 1 -->
+      <article class="design-card" data-category="illustration">
+        <div class="card-visual card-top-yellow">
+          <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪✨</span>';" />
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-yellow">Low-Text UX &bull; Early Learners</span>
+            <h3>Cookie Jar Reward System</h3>
+            <p>A joyful 20-slot visual progress board and 30 custom character tokens crafted so young learners (ages 3–5) can celebrate milestones without heavy reading.</p>
+            <div class="tag-row">
+              <span class="mini-tag">Adobe Illustrator</span>
+              <span class="mini-tag">Gamified UX</span>
+              <span class="mini-tag">Print &amp; Cut</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-playful outline process-btn" type="button" data-project="cookie">Peek Process 👀</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Clickable Full-View Climbing Guide -->
+      <article class="design-card" data-category="illustration">
+        <div class="card-visual card-top-purple clickable-img" id="climbingVisual" title="Click to view full Climbing Guide">
+          <img id="climbingImg" src="images/climbing-guide.jpg" alt="Safe-Play Climbing Guide" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🧗🏾‍♀️✅</span>';" />
+          <span class="zoom-hint">Click to view full guide</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-purple">Visual Aid &bull; Safety UX</span>
+            <h3>Safe-Play Climbing Guide</h3>
+            <p>A printable side-by-side visual guide clearly separating safe play equipment from off-limits structures using unmistakable color cues and single-step icons.</p>
+            <div class="tag-row">
+              <span class="mini-tag">Information Design</span>
+              <span class="mini-tag">Accessibility</span>
+              <span class="mini-tag">Clinical UX</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-playful primary view-full-btn" type="button" data-src="images/climbing-guide.jpg" data-title="Safe-Play Climbing Guide">View Full Guide</button>
+            <button class="btn-playful outline process-btn" type="button" data-project="climbing">Peek Process 👀</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="design-card" data-category="web">
+        <div class="card-visual card-top-purple">
+          <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-purple">Interactive Directory &bull; 3D UI</span>
+            <h3>Eeveelution Dex</h3>
+            <p>A mobile-first interactive evolution companion featuring elemental particle effects, crisp color coding, and instant filtering—zero cluttered menus.</p>
+            <div class="tag-row">
+              <span class="mini-tag">HTML / CSS / JS</span>
+              <span class="mini-tag">Canvas 2D</span>
+              <span class="mini-tag">Responsive</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-playful primary" href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">Open Live App &rarr;</a>
+            <button class="btn-playful outline process-btn" type="button" data-project="eevee">Peek Process 👀</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Empowered by Krissy with Empowered-ad-2.jpg -->
+      <article class="design-card" data-category="branding">
+        <div class="card-visual card-top-orange clickable-img" id="empoweredVisual" title="Click to view full ad">
+          <img src="images/Empowered-ad-2.jpg" alt="Empowered by Krissy — Small-batch candles and genuine crystals" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🕯️💜</span>';" />
+          <span class="zoom-hint">Click to view full image</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-orange">Small Business &bull; E-Commerce</span>
+            <h3>Empowered by Krissy</h3>
+            <p>A bold storefront bringing hair care, soy candles, bracelets, and future crystal drops together under one unified brand with an animated color-shifting logo.</p>
+            <div class="tag-row">
+              <span class="mini-tag">Brand Strategy</span>
+              <span class="mini-tag">CSS Animation</span>
+              <span class="mini-tag">Order Bag</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-playful primary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Preview Boutique &rarr;</a>
+            <button class="btn-playful outline process-btn" type="button" data-project="empowered">Peek Process 👀</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- HARDER JUMP MINI-GAME WITH SOUND FX -->
+    <section id="arcade" class="arcade-section">
+      <h2>Step on a square, shave your hair👀</h2>
+      <p class="sub">Tap the game box (or press <strong>Space / Up Arrow</strong>). Watch out—<strong>double squares</strong> pop up and speed ramps up fast!</p>
+
+      <div class="score-hud">
+        <span class="hud-pill">Score: <span id="scoreVal">0</span></span>
+        <span class="hud-pill">Best: <span id="bestVal">0</span></span>
+        <span class="hud-pill">Speed: <span id="speedVal">1.0x</span></span>
+        <button id="soundToggle" class="sound-pill" type="button">🔊 Sound: ON</button>
+      </div>
+
+      <div class="game-canvas-wrap" id="gameWrap" title="Click or tap to jump!">
+        <canvas id="jumpCanvas" width="680" height="220"></canvas>
+      </div>
+
+      <div id="roastBox" class="roast-box" aria-live="polite">Hit Start (or press Space) — protect your hairline 👀</div>
+      <button id="startGameBtn" class="btn-playful primary" type="button">Start / Restart Game</button>
+    </section>
+
+    <!-- Interactive Pastel Palette Playground -->
+    <section class="palette-section">
+      <h2>Playful Palette Playground</h2>
+      <p>Tap any swatch below to copy the exact hex code from this page’s purple, yellow &amp; orange pastel system.</p>
+      <div class="swatch-strip">
+        <button class="color-pill" type="button" data-hex="#C084FC" style="background:#c084fc; color:#ffffff;">Lavender<br>#C084FC</button>
+        <button class="color-pill" type="button" data-hex="#9333EA" style="background:#9333ea; color:#ffffff;">Royal Berry<br>#9333EA</button>
+        <button class="color-pill" type="button" data-hex="#FEF08A" style="background:#fef08a; color:#713f12;">Butter Yellow<br>#FEF08A</button>
+        <button class="color-pill" type="button" data-hex="#FACC15" style="background:#facc15; color:#422006;">Sunny Gold<br>#FACC15</button>
+        <button class="color-pill" type="button" data-hex="#FED7AA" style="background:#fed7aa; color:#7c2d12;">Soft Peach<br>#FED7AA</button>
+        <button class="color-pill" type="button" data-hex="#FB923C" style="background:#fb923c; color:#ffffff;">Tangerine<br>#FB923C</button>
+      </div>
+      <div id="copy-toast" class="copy-toast" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- PROCESS MODAL -->
+  <div class="modal-backdrop" id="processModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="processTitle">
+      <button class="modal-close" type="button" id="closeProcess" aria-label="Close modal">&times;</button>
+      <h3 id="processTitle">Project Process</h3>
+      <div class="process-row"><strong>Problem:</strong> <span id="processProblem"></span></div>
+      <div class="process-row"><strong>Tools:</strong> <span id="processTools"></span></div>
+      <div class="process-row"><strong>Outcome:</strong> <span id="processOutcome"></span></div>
+    </div>
+  </div>
+
+  <!-- FULL-VIEW IMAGE LIGHTBOX -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="modal-card lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <button class="modal-close" type="button" id="closeLightbox" aria-label="Close full view">&times;</button>
+      <h3 id="lightboxTitle" style="margin-bottom:10px;">Full View</h3>
+      <img id="lightboxImg" src="" alt="Full view image" />
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Erica Sanford (Hex) &bull; Creative UX, Web &amp; Visual Playground &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. Filter Chips */
+    const chips = document.querySelectorAll(".filter-chip");
+    const cards = document.querySelectorAll(".design-card");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    /* 2. Copy Hex Swatches */
+    const toast = document.getElementById("copy-toast");
+    document.querySelectorAll(".color-pill").forEach((pill) => {
+      pill.addEventListener("click", async () => {
+        const hex = pill.dataset.hex;
+        try {
+          await navigator.clipboard.writeText(hex);
+          toast.textContent = `Copied ${hex} to your clipboard! ✨`;
+        } catch {
+          toast.textContent = `Selected ${hex}!`;
+        }
+      });
+    });
+
+    /* 3. "Peek Process" Modal Data */
+    const processDetails = {
+      cookie: {
+        title: "Cookie Jar Reward System",
+        problem: "Young learners (ages 3–5) needed an instant, motivating way to track progress during sessions without relying on reading-heavy charts.",
+        tools: "Adobe Illustrator, Print-and-Cut Layout, Gamified Visual UX",
+        outcome: "Delivered a 20-slot visual reward board paired with 30 custom character tokens that kids can place themselves to celebrate each win."
+      },
+      climbing: {
+        title: "Safe-Play Climbing Guide",
+        problem: "During active play, a young learner needed unmistakable visual cues distinguishing safe climbing equipment from off-limits structures.",
+        tools: "Visual Communication Design, High-Contrast Iconography, Print Layout",
+        outcome: "Separated 'Can't Climb' items (swing frame & plastic pirate ship) with oversized red X marks from 'Can Climb' equipment (climbing dome & rock wall) for zero-confusion guidance."
+      },
+      eevee: {
+        title: "Eeveelution Dex",
+        problem: "Fans browsing evolution requirements often run into cluttered tables and ad-heavy wiki pages on mobile screens.",
+        tools: "HTML5, CSS3 (3D Transforms & Grid), Vanilla JS, Canvas 2D, localStorage",
+        outcome: "Built a clean, mobile-first interactive directory with elemental particle effects, instant filtering, and dual-mode progress tracking."
+      },
+      empowered: {
+        title: "Empowered by Krissy",
+        problem: "A growing small business needed one cohesive storefront to showcase hair care, soy candles, bracelets, and upcoming crystal restocks without feeling boxed into a single niche.",
+        tools: "HTML5, CSS3 Animations, Vanilla JS, Responsive E-Commerce UI",
+        outcome: "Launched a standalone boutique with category filters, a persistent shopping bag drawer, VIP crystal waitlist, and direct checkout inquiry pre-fill."
+      }
+    };
+
+    const processModal = document.getElementById("processModal");
+    document.querySelectorAll(".process-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = processDetails[btn.dataset.project];
+        if (!info) return;
+        document.getElementById("processTitle").textContent = info.title;
+        document.getElementById("processProblem").textContent = info.problem;
+        document.getElementById("processTools").textContent = info.tools;
+        document.getElementById("processOutcome").textContent = info.outcome;
+        processModal.classList.add("open");
+        processModal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    document.getElementById("closeProcess").addEventListener("click", () => {
+      processModal.classList.remove("open");
+      processModal.setAttribute("aria-hidden", "true");
+    });
+
+    processModal.addEventListener("click", (e) => {
+      if (e.target === processModal) {
+        processModal.classList.remove("open");
+        processModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    /* 4. Full-View Image Lightbox (Climbing Guide & Empowered) */
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxModal.classList.add("open");
+      lightboxModal.setAttribute("aria-hidden", "false");
+    }
+
+    document.getElementById("climbingVisual").addEventListener("click", () => {
+      openLightbox("images/climbing-guide.jpg", "Safe-Play Climbing Guide");
+    });
+
+    document.getElementById("empoweredVisual").addEventListener("click", () => {
+      openLightbox("images/Empowered-ad-2.jpg", "Empowered by Krissy");
+    });
+
+    document.querySelectorAll(".view-full-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.dataset.src, btn.dataset.title);
+      });
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", () => {
+      lightboxModal.classList.remove("open");
+      lightboxModal.setAttribute("aria-hidden", "true");
+    });
+
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.remove("open");
+        lightboxModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    /* 5. Retro Sound FX Engine (Web Audio API + Deep Voice "Saved!") */
+    let soundOn = true;
+    let audioCtx = null;
+    const soundBtn = document.getElementById("soundToggle");
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      soundBtn.classList.toggle("muted", !soundOn);
+    });
+
+    function playJumpSound() {
+      if (!soundOn) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(580, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function playBonkSound() {
+      if (!soundOn) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(65, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.26);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.27);
+    }
+
+    function playLevelUpHaha() {
+      if (!soundOn) return;
+      ensureAudio();
+      if (audioCtx) {
+        const notes = [523, 659, 784];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          const start = audioCtx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.08, start);
+          gain.gain.exponentialRampToValueAtTime(0.01, start + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.11);
+        });
+      }
+      if ("speechSynthesis" in window) {
+        const haha = new SpeechSynthesisUtterance("Ha ha!");
+        haha.pitch = 1.2;
+        haha.rate = 1.25;
+        haha.volume = 0.85;
+        window.speechSynthesis.speak(haha);
+      }
+    }
+
+    function playSavedVoice() {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      const saved = new SpeechSynthesisUtterance("Saved!");
+      saved.pitch = 0.45;
+      saved.rate = 0.95;
+      saved.volume = 0.9;
+      window.speechSynthesis.speak(saved);
+    }
+
+    /* 6. Harder "Step on a square, shave your hair" Game */
+    const canvas = document.getElementById("jumpCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("scoreVal");
+    const bestEl = document.getElementById("bestVal");
+    const speedEl = document.getElementById("speedVal");
+    const roastBox = document.getElementById("roastBox");
+    const startBtn = document.getElementById("startGameBtn");
+    const gameWrap = document.getElementById("gameWrap");
+
+    const GROUND_Y = 180;
+    let bestScore = Number(localStorage.getItem("hexJumpBest") || 0);
+    bestEl.textContent = bestScore;
+
+    let running = false;
+    let gameOver = false;
+    let score = 0;
+    let baseSpeed = 6.2;
+    let speed = baseSpeed;
+    let rafId = null;
+
+    const LEVEL_THRESHOLDS = [21, 50, 80, 116, 146];
+    const player = { x: 80, y: GROUND_Y - 34, w: 34, h: 34, vy: 0, gravity: 0.85, jumpPower: -13.8, grounded: true };
+    let obstacles = [];
+
+    function spawnWave(startX) {
+      const w1 = 22 + Math.random() * 14;
+      const h1 = 26 + Math.random() * 20;
+      obstacles.push({ x: startX, y: GROUND_Y - h1, w: w1, h: h1, scored: false, nearMissChecked: false });
+
+      if (Math.random() < 0.45) {
+        const gap = 145 + Math.random() * 55;
+        const w2 = 22 + Math.random() * 12;
+        const h2 = 24 + Math.random() * 18;
+        obstacles.push({ x: startX + w1 + gap, y: GROUND_Y - h2, w: w2, h: h2, scored: false, nearMissChecked: false });
+      }
+    }
+
+    function getHairVerdict(s) {
+      if (s <= 20) return "ooooo, you're gonna be bald!!!";
+      if (s <= 49) return "It's giving bowl cut....";
+      if (s <= 79) return "Maybe a comb over";
+      if (s <= 115) return "Tempered fade";
+      if (s <= 145) return "Luscious Locs";
+      return "Okay Rapunzel, chill out!!";
+    }
+
+    function resetGame() {
+      ensureAudio();
+      score = 0;
+      speed = baseSpeed;
+      gameOver = false;
+      running = true;
+      player.y = GROUND_Y - player.h;
+      player.vy = 0;
+      player.grounded = true;
+      obstacles = [];
+      spawnWave(canvas.width + 60);
+
+      scoreEl.textContent = "0";
+      speedEl.textContent = "1.0x";
+      roastBox.textContent = "Protect your edges! Jump the squares!";
+      if (rafId) cancelAnimationFrame(rafId);
+      loop();
+    }
+
+    function jump() {
+      if (!running || gameOver) {
+        resetGame();
+        return;
+      }
+      if (player.grounded) {
+        player.vy = player.jumpPower;
+        player.grounded = false;
+        playJumpSound();
+      }
+    }
+
+    function draw() {
+      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      sky.addColorStop(0, "#f3e8ff");
+      sky.addColorStop(1, "#fef9c3");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#c084fc";
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.fillStyle = "#2a183b";
+      ctx.fillRect(0, GROUND_Y, canvas.width, 3);
+
+      ctx.fillStyle = "#9333ea";
+      ctx.strokeStyle = "#2a183b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(player.x, player.y, player.w, player.h, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(player.x + 18, player.y + 8, 7, 7);
+      ctx.fillStyle = "#2a183b";
+      ctx.fillRect(player.x + 21, player.y + 10, 3, 4);
+
+      ctx.fillStyle = "#fb923c";
+      obstacles.forEach((ob) => {
+        ctx.beginPath();
+        ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+
+    function update() {
+      player.vy += player.gravity;
+      player.y += player.vy;
+      if (player.y >= GROUND_Y - player.h) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      obstacles.forEach((ob) => {
+        ob.x -= speed;
+
+        if (!ob.nearMissChecked && ob.x < player.x + player.w && ob.x + ob.w > player.x) {
+          const verticalGap = ob.y - (player.y + player.h);
+          if (verticalGap >= 0 && verticalGap <= 16) {
+            ob.nearMissChecked = true;
+            playSavedVoice();
+          }
+        }
+
+        if (!ob.scored && ob.x + ob.w < player.x) {
+          ob.scored = true;
+          score += 1;
+          scoreEl.textContent = score;
+          speed = baseSpeed + Math.min(score * 0.2, 10.5);
+          speedEl.textContent = (speed / baseSpeed).toFixed(1) + "x";
+
+          if (LEVEL_THRESHOLDS.includes(score)) {
+            playLevelUpHaha();
+            roastBox.textContent = `Level Up! ${getHairVerdict(score)}`;
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestEl.textContent = bestScore;
+            localStorage.setItem("hexJumpBest", bestScore);
+          }
+        }
+      });
+
+      obstacles = obstacles.filter((ob) => ob.x + ob.w > -20);
+      const last = obstacles[obstacles.length - 1];
+      if (!last || last.x < canvas.width - (210 + Math.random() * 140)) {
+        spawnWave(canvas.width + 40);
+      }
+
+      for (const ob of obstacles) {
+        const hit =
+          player.x + 5 < ob.x + ob.w &&
+          player.x + player.w - 5 > ob.x &&
+          player.y + 5 < ob.y + ob.h &&
+          player.y + player.h - 5 > ob.y;
+
+        if (hit) {
+          running = false;
+          gameOver = true;
+          playBonkSound();
+          roastBox.textContent = `Score: ${score} — "${getHairVerdict(score)}"`;
+          break;
+        }
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      if (running) rafId = requestAnimationFrame(loop);
+    }
+
+    startBtn.addEventListener("click", resetGame);
+    gameWrap.addEventListener("click", jump);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        jump();
+      }
+    });
+
+    draw();
+  </script>
+
+</body>
+</html>

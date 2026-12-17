@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Erica Sanford (Hex) — Product Design, Visual Systems & Interactive Arcade." />
+  <meta name="description" content="Erica Sanford (Hex) — Creative UX, Web & Visual Playground." />
   <title>Product Design | Erica Sanford (Hex)</title>
   <style>
     :root {
@@ -61,9 +61,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
@@ -79,6 +79,12 @@
       background-size: 300% 300%;
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(42, 24, 59, 0.25);
+    }
+
+    .btn-playful.outline {
+      border-color: var(--border);
+      background: #faf5ff;
+      color: #6b21a8;
     }
 
     .btn-playful:hover,
@@ -123,7 +129,7 @@
     .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Hero */
-    header.hero { padding: 48px 0 28px; text-align: center; }
+    header.hero { padding: 44px 0 24px; text-align: center; }
 
     .pill-sticker {
       display: inline-block;
@@ -166,7 +172,30 @@
 
     .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-    /* "Day in the life as a RBT😭" ANIMATION (9-second clean loop) */
+    .open-to-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #d8b4fe;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #6b21a8;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.08);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+    }
+
+    /* "Day in the life as a RBT😭" ANIMATION */
     .rbt-card-wrap {
       margin: 18px 0 38px;
       text-align: center;
@@ -174,10 +203,10 @@
 
     .chase-stage {
       position: relative;
-      height: 224px;
+      height: 232px;
       border-radius: 24px;
       border: 3px solid var(--purple-soft);
-      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 72%, #a855f7 72%, #7e22ce 100%);
+      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 68%, #a855f7 68%, #7e22ce 100%);
       overflow: hidden;
       box-shadow: var(--shadow-pop);
     }
@@ -199,7 +228,7 @@
 
     .rbt-actor {
       position: absolute;
-      bottom: 62px;
+      bottom: 74px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -259,7 +288,7 @@
 
     .bonk-burst {
       position: absolute;
-      top: 56px;
+      top: 52px;
       left: 58%;
       font-size: 1.05rem;
       font-weight: 900;
@@ -275,33 +304,36 @@
       z-index: 6;
     }
 
+    /* Large bulky, high-contrast caption inside purple bottom bar */
     .rbt-purple-banner {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 62px;
+      height: 74px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 14px;
+      padding: 0 16px;
       z-index: 7;
     }
 
     .rbt-caption {
-      font-size: clamp(0.88rem, 2.5vw, 1.15rem);
+      font-family: "Arial Black", "Impact", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1rem, 3.1vw, 1.48rem);
       font-weight: 900;
-      letter-spacing: 0.02em;
-      background: linear-gradient(90deg, #fef08a, #fb923c, #ffffff, #fde047, #f9a8d4, #fef08a);
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: #fef08a;
+      text-shadow:
+        -2px -2px 0 #2a183b,
+         2px -2px 0 #2a183b,
+        -2px  2px 0 #2a183b,
+         2px  2px 0 #2a183b,
+         0px  4px 0 #2a183b;
       opacity: 0;
-      transform: translateY(8px);
-      animation:
-        colorShift 2.4s ease-in-out infinite,
-        captionReveal 9s ease-in-out infinite;
+      transform: translateY(10px) scale(0.95);
+      animation: captionReveal 9s ease-in-out infinite;
     }
 
     @keyframes kidSequence {
@@ -345,9 +377,9 @@
     }
 
     @keyframes captionReveal {
-      0%, 66%   { opacity: 0; transform: translateY(8px); }
-      72%, 93%  { opacity: 1; transform: translateY(0); }
-      97%, 100% { opacity: 0; transform: translateY(8px); }
+      0%, 66%   { opacity: 0; transform: translateY(10px) scale(0.95); }
+      72%, 93%  { opacity: 1; transform: translateY(0) scale(1); }
+      97%, 100% { opacity: 0; transform: translateY(10px) scale(0.95); }
     }
 
     @media (max-width: 600px) {
@@ -403,9 +435,7 @@
     }
 
     @media (max-width: 720px) {
-      .showcase-grid {
-        grid-template-columns: 1fr;
-      }
+      .showcase-grid { grid-template-columns: 1fr; }
     }
 
     .design-card {
@@ -428,8 +458,9 @@
     .card-top-orange { background: linear-gradient(135deg, #ffedd5, #f3e8ff); }
 
     .card-visual {
+      position: relative;
       padding: 18px;
-      min-height: 205px;
+      min-height: 215px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -438,11 +469,28 @@
 
     .card-visual img {
       width: 100%;
-      height: 195px;
+      height: 205px;
       object-fit: cover;
-      object-position: top center;
+      object-position: center;
       border-radius: 14px;
       border: 2px solid #ffffff;
+    }
+
+    .card-visual.clickable-img {
+      cursor: zoom-in;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 24px;
+      right: 26px;
+      background: rgba(42, 24, 59, 0.86);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
     }
 
     .visual-emoji { font-size: 3.6rem; }
@@ -451,7 +499,7 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       flex-grow: 1;
       justify-content: space-between;
     }
@@ -475,7 +523,7 @@
     .card-content h3 { font-size: 1.28rem; font-weight: 900; margin-bottom: 6px; }
     .card-content p { font-size: 0.92rem; color: var(--ink-muted); }
 
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .mini-tag {
       font-size: 0.74rem;
       font-weight: 700;
@@ -484,6 +532,13 @@
       background: #faf5ff;
       color: #6b21a8;
       border: 1px solid #e9d5ff;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
     /* STEP ON A SQUARE, SHAVE YOUR HAIR ARCADE */
@@ -503,11 +558,12 @@
     .score-hud {
       display: flex;
       justify-content: center;
-      gap: 18px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
       font-weight: 900;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
     .hud-pill {
@@ -516,6 +572,23 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 2px solid #d8b4fe;
+    }
+
+    .sound-pill {
+      background: #fef08a;
+      color: #713f12;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #facc15;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sound-pill.muted {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
     }
 
     .game-canvas-wrap {
@@ -557,433 +630,4 @@
 
     .swatch-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 12px;
-    }
-
-    .color-pill {
-      border: 2px solid #ffffff;
-      border-radius: 16px;
-      padding: 16px 10px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(42, 24, 59, 0.08);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .color-pill:hover { transform: translateY(-4px) rotate(-1deg); }
-
-    .copy-toast {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #9333ea;
-      min-height: 20px;
-    }
-
-    footer {
-      border-top: 2px dashed var(--border);
-      padding: 28px 0 44px;
-      text-align: center;
-      color: var(--ink-muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    footer a { color: var(--purple); font-weight: 800; text-decoration: none; }
-  </style>
-</head>
-<body>
-
-  <nav class="topbar">
-    <div class="container">
-      <div class="nav-inner">
-        <span class="brand-tag">Hex &bull; Product &amp; Visual Design</span>
-        <div class="nav-links">
-          <a class="btn-playful" href="index.html">&larr; Main Portfolio</a>
-          <a class="btn-playful primary" href="mailto:esanford1412@gmail.com">Say Hi!</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container">
-      <span class="pill-sticker">Color Outside the Lines &bull; Playful UX &amp; Code</span>
-      <h1>Designing Products That Feel <span class="rainbow-word">Bright, Creative &amp; Fun</span></h1>
-      <p>
-        From low-text learning aids and wireframes to bold storefronts and interactive mini-games—here’s the playful side of how I build.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-playful primary" href="#arcade">Play Mini-Game 👀</a>
-        <a class="btn-playful" href="#work">Explore Work &darr;</a>
-        <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- DAY IN THE LIFE AS A RBT ANIMATION -->
-    <div class="rbt-card-wrap">
-      <div class="chase-stage" aria-label="Day in the life as a RBT animation">
-        <span class="chase-label">Day in the life as a RBT😭</span>
-
-        <div class="rbt-actor rbt-kid">
-          <div class="speech-bubble kid-bubble-1">I want to go to the gym</div>
-          <div class="speech-bubble kid-bubble-2">girl I said gym</div>
-          <span class="rbt-emoji" aria-hidden="true">🧒🏾</span>
-        </div>
-
-        <div class="rbt-actor rbt-adult">
-          <div class="speech-bubble adult-bubble">It's not our gym time fren</div>
-          <span class="rbt-emoji" aria-hidden="true">👩🏾</span>
-        </div>
-
-        <div class="bonk-burst" aria-hidden="true">BONK! 💫</div>
-
-        <div class="rbt-purple-banner">
-          <span class="rbt-caption">These kids are gonna be the death of me lawddd!!</span>
-        </div>
-      </div>
-    </div>
-
-    <div id="work" class="filter-strip" role="group" aria-label="Filter projects by style">
-      <button class="filter-chip active" data-filter="all" type="button">All Vibes</button>
-      <button class="filter-chip" data-filter="illustration" type="button">Illustration &amp; UX</button>
-      <button class="filter-chip" data-filter="web" type="button">Interactive Web</button>
-      <button class="filter-chip" data-filter="branding" type="button">Brands &amp; Storefronts</button>
-    </div>
-
-    <section class="showcase-grid" id="showcase-grid">
-      <!-- Card 1 -->
-      <article class="design-card" data-category="illustration">
-        <div class="card-visual card-top-yellow">
-          <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪✨</span>';" />
-        </div>
-        <div class="card-content">
-          <div>
-            <span class="card-kicker kicker-yellow">Low-Text UX &bull; Early Learners</span>
-            <h3>Cookie Jar Reward System</h3>
-            <p>A joyful 20-slot visual progress board and 30 custom character tokens crafted so young learners (ages 3–5) can celebrate milestones without heavy reading.</p>
-          </div>
-          <div class="tag-row">
-            <span class="mini-tag">Adobe Illustrator</span>
-            <span class="mini-tag">Gamified UX</span>
-            <span class="mini-tag">Print &amp; Cut</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 2 -->
-      <article class="design-card" data-category="illustration">
-        <div class="card-visual card-top-purple">
-          <img src="images/climbing-guide.jpg" alt="Safe-Play Climbing Guide" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🧗🏾‍♀️✅</span>';" />
-        </div>
-        <div class="card-content">
-          <div>
-            <span class="card-kicker kicker-purple">Visual Aid &bull; Safety UX</span>
-            <h3>Safe-Play Climbing Guide</h3>
-            <p>A printable side-by-side visual guide clearly separating safe play equipment from off-limits structures using unmistakable color cues and single-step icons.</p>
-          </div>
-          <div class="tag-row">
-            <span class="mini-tag">Information Design</span>
-            <span class="mini-tag">Accessibility</span>
-            <span class="mini-tag">Clinical UX</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 3 -->
-      <article class="design-card" data-category="web">
-        <div class="card-visual card-top-purple">
-          <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
-        </div>
-        <div class="card-content">
-          <div>
-            <span class="card-kicker kicker-purple">Interactive Directory &bull; 3D UI</span>
-            <h3>Eeveelution Dex</h3>
-            <p>A mobile-first interactive evolution companion featuring elemental particle effects, crisp color coding, and instant filtering—zero cluttered menus.</p>
-          </div>
-          <div>
-            <div class="tag-row" style="margin-bottom: 14px;">
-              <span class="mini-tag">HTML / CSS / JS</span>
-              <span class="mini-tag">Canvas 2D</span>
-              <span class="mini-tag">Responsive</span>
-            </div>
-            <a class="btn-playful primary" href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">Open Live App &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 4 -->
-      <article class="design-card" data-category="branding">
-        <div class="card-visual card-top-orange">
-          <span class="visual-emoji">🕯️💜</span>
-        </div>
-        <div class="card-content">
-          <div>
-            <span class="card-kicker kicker-orange">Small Business &bull; E-Commerce</span>
-            <h3>Empowered by Krissy</h3>
-            <p>A bold storefront bringing hair care, soy candles, bracelets, and future crystal drops together under one unified brand with an animated color-shifting logo.</p>
-          </div>
-          <div>
-            <div class="tag-row" style="margin-bottom: 14px;">
-              <span class="mini-tag">Brand Strategy</span>
-              <span class="mini-tag">CSS Animation</span>
-              <span class="mini-tag">Order Bag</span>
-            </div>
-            <a class="btn-playful primary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Preview Boutique &rarr;</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- HARDER JUMP MINI-GAME -->
-    <section id="arcade" class="arcade-section">
-      <h2>Step on a square, shave your hair👀</h2>
-      <p class="sub">Tap the game box (or press <strong>Space / Up Arrow</strong>). Watch out—<strong>double squares</strong> pop up and speed ramps up fast!</p>
-
-      <div class="score-hud">
-        <span class="hud-pill">Score: <span id="scoreVal">0</span></span>
-        <span class="hud-pill">Best: <span id="bestVal">0</span></span>
-        <span class="hud-pill">Speed: <span id="speedVal">1.0x</span></span>
-      </div>
-
-      <div class="game-canvas-wrap" id="gameWrap" title="Click or tap to jump!">
-        <canvas id="jumpCanvas" width="680" height="220"></canvas>
-      </div>
-
-      <div id="roastBox" class="roast-box" aria-live="polite">Hit Start (or press Space) — protect your hairline 👀</div>
-      <button id="startGameBtn" class="btn-playful primary" type="button">Start / Restart Game</button>
-    </section>
-
-    <!-- Interactive Pastel Palette Playground -->
-    <section class="palette-section">
-      <h2>Playful Palette Playground</h2>
-      <p>Tap any swatch below to copy the exact hex code from this page’s purple, yellow &amp; orange pastel system.</p>
-      <div class="swatch-strip">
-        <button class="color-pill" type="button" data-hex="#C084FC" style="background:#c084fc; color:#ffffff;">Lavender<br>#C084FC</button>
-        <button class="color-pill" type="button" data-hex="#9333EA" style="background:#9333ea; color:#ffffff;">Royal Berry<br>#9333EA</button>
-        <button class="color-pill" type="button" data-hex="#FEF08A" style="background:#fef08a; color:#713f12;">Butter Yellow<br>#FEF08A</button>
-        <button class="color-pill" type="button" data-hex="#FACC15" style="background:#facc15; color:#422006;">Sunny Gold<br>#FACC15</button>
-        <button class="color-pill" type="button" data-hex="#FED7AA" style="background:#fed7aa; color:#7c2d12;">Soft Peach<br>#FED7AA</button>
-        <button class="color-pill" type="button" data-hex="#FB923C" style="background:#fb923c; color:#ffffff;">Tangerine<br>#FB923C</button>
-      </div>
-      <div id="copy-toast" class="copy-toast" aria-live="polite"></div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>Erica Sanford (Hex) &bull; Pastel Product Design Showcase &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
-    </div>
-  </footer>
-
-  <script>
-    /* 1. Filter Chips */
-    const chips = document.querySelectorAll(".filter-chip");
-    const cards = document.querySelectorAll(".design-card");
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        const filter = chip.dataset.filter;
-        cards.forEach((card) => {
-          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
-        });
-      });
-    });
-
-    /* 2. Copy Hex Swatches */
-    const toast = document.getElementById("copy-toast");
-    document.querySelectorAll(".color-pill").forEach((pill) => {
-      pill.addEventListener("click", async () => {
-        const hex = pill.dataset.hex;
-        try {
-          await navigator.clipboard.writeText(hex);
-          toast.textContent = `Copied ${hex} to your clipboard! ✨`;
-        } catch {
-          toast.textContent = `Selected ${hex}!`;
-        }
-      });
-    });
-
-    /* 3. Harder "Step on a square, shave your hair" Game with Double Squares */
-    const canvas = document.getElementById("jumpCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreEl = document.getElementById("scoreVal");
-    const bestEl = document.getElementById("bestVal");
-    const speedEl = document.getElementById("speedVal");
-    const roastBox = document.getElementById("roastBox");
-    const startBtn = document.getElementById("startGameBtn");
-    const gameWrap = document.getElementById("gameWrap");
-
-    const GROUND_Y = 180;
-    let bestScore = Number(localStorage.getItem("hexJumpBest") || 0);
-    bestEl.textContent = bestScore;
-
-    let running = false;
-    let gameOver = false;
-    let score = 0;
-    let baseSpeed = 6.2;
-    let speed = baseSpeed;
-    let rafId = null;
-
-    const player = { x: 80, y: GROUND_Y - 34, w: 34, h: 34, vy: 0, gravity: 0.85, jumpPower: -13.8, grounded: true };
-    let obstacles = [];
-
-    function spawnWave(startX) {
-      const w1 = 22 + Math.random() * 14;
-      const h1 = 26 + Math.random() * 20;
-      obstacles.push({ x: startX, y: GROUND_Y - h1, w: w1, h: h1, scored: false });
-
-      if (Math.random() < 0.45) {
-        const gap = 145 + Math.random() * 55;
-        const w2 = 22 + Math.random() * 12;
-        const h2 = 24 + Math.random() * 18;
-        obstacles.push({ x: startX + w1 + gap, y: GROUND_Y - h2, w: w2, h: h2, scored: false });
-      }
-    }
-
-    function getHairVerdict(s) {
-      if (s <= 20) return "ooooo, you're gonna be bald!!!";
-      if (s <= 49) return "It's giving bowl cut....";
-      if (s <= 79) return "Maybe a comb over";
-      if (s <= 115) return "Tempered fade";
-      if (s <= 145) return "Luscious Locs";
-      return "Okay Rapunzel, chill out!!";
-    }
-
-    function resetGame() {
-      score = 0;
-      speed = baseSpeed;
-      gameOver = false;
-      running = true;
-      player.y = GROUND_Y - player.h;
-      player.vy = 0;
-      player.grounded = true;
-      obstacles = [];
-      spawnWave(canvas.width + 60);
-
-      scoreEl.textContent = "0";
-      speedEl.textContent = "1.0x";
-      roastBox.textContent = "Protect your edges! Jump the squares!";
-      if (rafId) cancelAnimationFrame(rafId);
-      loop();
-    }
-
-    function jump() {
-      if (!running || gameOver) {
-        resetGame();
-        return;
-      }
-      if (player.grounded) {
-        player.vy = player.jumpPower;
-        player.grounded = false;
-      }
-    }
-
-    function draw() {
-      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      sky.addColorStop(0, "#f3e8ff");
-      sky.addColorStop(1, "#fef9c3");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#c084fc";
-      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
-      ctx.fillStyle = "#2a183b";
-      ctx.fillRect(0, GROUND_Y, canvas.width, 3);
-
-      ctx.fillStyle = "#9333ea";
-      ctx.strokeStyle = "#2a183b";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(player.x, player.y, player.w, player.h, 8);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(player.x + 18, player.y + 8, 7, 7);
-      ctx.fillStyle = "#2a183b";
-      ctx.fillRect(player.x + 21, player.y + 10, 3, 4);
-
-      ctx.fillStyle = "#fb923c";
-      obstacles.forEach((ob) => {
-        ctx.beginPath();
-        ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
-        ctx.fill();
-        ctx.stroke();
-      });
-    }
-
-    function update() {
-      player.vy += player.gravity;
-      player.y += player.vy;
-      if (player.y >= GROUND_Y - player.h) {
-        player.y = GROUND_Y - player.h;
-        player.vy = 0;
-        player.grounded = true;
-      }
-
-      obstacles.forEach((ob) => {
-        ob.x -= speed;
-        if (!ob.scored && ob.x + ob.w < player.x) {
-          ob.scored = true;
-          score += 1;
-          scoreEl.textContent = score;
-          speed = baseSpeed + Math.min(score * 0.2, 10.5);
-          speedEl.textContent = (speed / baseSpeed).toFixed(1) + "x";
-          if (score > bestScore) {
-            bestScore = score;
-            bestEl.textContent = bestScore;
-            localStorage.setItem("hexJumpBest", bestScore);
-          }
-        }
-      });
-
-      obstacles = obstacles.filter((ob) => ob.x + ob.w > -20);
-      const last = obstacles[obstacles.length - 1];
-      if (!last || last.x < canvas.width - (210 + Math.random() * 140)) {
-        spawnWave(canvas.width + 40);
-      }
-
-      for (const ob of obstacles) {
-        const hit =
-          player.x + 5 < ob.x + ob.w &&
-          player.x + player.w - 5 > ob.x &&
-          player.y + 5 < ob.y + ob.h &&
-          player.y + player.h - 5 > ob.y;
-
-        if (hit) {
-          running = false;
-          gameOver = true;
-          roastBox.textContent = `Score: ${score} — "${getHairVerdict(score)}"`;
-          break;
-        }
-      }
-    }
-
-    function loop() {
-      update();
-      draw();
-      if (running) rafId = requestAnimationFrame(loop);
-    }
-
-    startBtn.addEventListener("click", resetGame);
-    gameWrap.addEventListener("click", jump);
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" || e.code === "ArrowUp") {
-        e.preventDefault();
-        jump();
-      }
-    });
-
-    draw();
-  </script>
-
-</body>
-</html>
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr

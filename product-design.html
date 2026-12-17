@@ -172,7 +172,7 @@
 
     .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-    /* OPEN TO BADGE + 3 SLOWER ROCKETS GOING DIFFERENT DIRECTIONS */
+    /* OPEN TO BADGE + 3 EVEN SLOWER ROCKETS GOING DIFFERENT DIRECTIONS */
     .open-to-badge {
       position: relative;
       display: inline-flex;
@@ -220,34 +220,34 @@
 
     .open-to-badge:hover .rocket-1,
     .open-to-badge:focus-visible .rocket-1 {
-      animation: rocketLeft 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: rocketLeft 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .open-to-badge:hover .rocket-2,
     .open-to-badge:focus-visible .rocket-2 {
-      animation: rocketCenter 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+      animation: rocketCenter 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
     .open-to-badge:hover .rocket-3,
     .open-to-badge:focus-visible .rocket-3 {
-      animation: rocketRight 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      animation: rocketRight 4.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }
 
     @keyframes rocketLeft {
       0%   { opacity: 0; transform: translate(0, 6px) rotate(-32deg) scale(0.7); }
-      15%  { opacity: 1; transform: translate(-10px, -6px) rotate(-32deg) scale(1); }
+      12%  { opacity: 1; transform: translate(-10px, -6px) rotate(-32deg) scale(1); }
       100% { opacity: 0; transform: translate(-220px, -210px) rotate(-42deg) scale(1.1); }
     }
 
     @keyframes rocketCenter {
       0%   { opacity: 0; transform: translate(-50%, 6px) rotate(12deg) scale(0.7); }
-      15%  { opacity: 1; transform: translate(-45%, -8px) rotate(12deg) scale(1); }
+      12%  { opacity: 1; transform: translate(-45%, -8px) rotate(12deg) scale(1); }
       100% { opacity: 0; transform: translate(65px, -260px) rotate(22deg) scale(1.15); }
     }
 
     @keyframes rocketRight {
       0%   { opacity: 0; transform: translate(0, 6px) rotate(36deg) scale(0.7); }
-      15%  { opacity: 1; transform: translate(12px, -6px) rotate(36deg) scale(1); }
+      12%  { opacity: 1; transform: translate(12px, -6px) rotate(36deg) scale(1); }
       100% { opacity: 0; transform: translate(240px, -195px) rotate(48deg) scale(1.1); }
     }
 
@@ -258,7 +258,7 @@
       color: #7e22ce;
     }
 
-    /* "Day in the life as a RBT😭" ANIMATION (12s loop so final phrase lingers longer) */
+    /* "Day in the life as a RBT😭" ANIMATION */
     .rbt-card-wrap {
       margin: 18px 0 38px;
       text-align: center;
@@ -364,7 +364,7 @@
       z-index: 6;
     }
 
-    /* High-contrast Blue & Green Caption with Crisp Black Outline */
+    /* Clean Blue & Green Gradient Caption (no harsh black stroke) */
     .rbt-purple-banner {
       position: absolute;
       left: 0;
@@ -389,13 +389,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      -webkit-text-stroke: 2px #09030f;
-      paint-order: stroke fill;
-      filter:
-        drop-shadow(0 2px 0 #09030f)
-        drop-shadow(0 -1px 0 #09030f)
-        drop-shadow(2px 0 0 #09030f)
-        drop-shadow(-2px 0 0 #09030f);
+      filter: drop-shadow(0 2px 3px rgba(15, 6, 30, 0.55));
       opacity: 0;
       transform: translateY(10px) scale(0.95);
       animation:
@@ -443,7 +437,6 @@
       54%, 100% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
     }
 
-    /* Final phrase stays on screen from 54% to 94% (~4.8 seconds!) */
     @keyframes captionReveal {
       0%, 51%   { opacity: 0; transform: translateY(10px) scale(0.95); }
       56%, 94%  { opacity: 1; transform: translateY(0) scale(1); }
@@ -866,7 +859,7 @@
         <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
       </div>
 
-      <!-- OPEN TO BADGE + 3 ROCKETS LAUNCHING SLOWLY IN DIFFERENT DIRECTIONS -->
+      <!-- OPEN TO BADGE + 3 EVEN SLOWER ROCKETS -->
       <div class="open-to-badge" tabindex="0">
         <span class="status-dot" aria-hidden="true"></span>
         Open to Remote UI/UX, Creative Web Dev &amp; Ops Roles
@@ -981,7 +974,7 @@
         </div>
       </article>
 
-      <!-- Card 3: Eeveelution Dex (Now Zoomable Too!) -->
+      <!-- Card 3: Eeveelution Dex -->
       <article class="design-card" data-category="web">
         <div class="card-visual card-top-purple clickable-img" id="eeveeVisual" title="Click to zoom in on Eeveelution Dex">
           <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
@@ -1130,7 +1123,6 @@
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      // Animals
       const animals = (button.dataset.animals || "🐴,🐷,🦆,🐆,🐻‍❄️").split(",");
       animals.forEach((emoji, i) => {
         const el = document.createElement("span");
@@ -1147,7 +1139,6 @@
         setTimeout(() => el.remove(), 1100);
       });
 
-      // Confetti
       for (let i = 0; i < 18; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
@@ -1379,7 +1370,7 @@
     let speed = baseSpeed;
     let rafId = null;
 
-    const LEVEL_THRESHOLDS = [21, 50, 80, 116, 146];
+    const LEVEL_THRESHOLDS = [11, 31, 60, 95, 130];
     const player = { x: 80, y: GROUND_Y - 34, w: 34, h: 34, vy: 0, gravity: 0.85, jumpPower: -13.8, grounded: true };
     let obstacles = [];
 
@@ -1397,11 +1388,11 @@
     }
 
     function getHairVerdict(s) {
-      if (s <= 20) return "ooooo, you're gonna be bald!!!";
-      if (s <= 49) return "It's giving bowl cut....";
-      if (s <= 79) return "Maybe a comb over";
-      if (s <= 115) return "Tempered fade";
-      if (s <= 145) return "Luscious Locs";
+      if (s <= 10) return "ooooo, you're gonna be bald!!!";
+      if (s <= 30) return "It's giving bowl cut....";
+      if (s <= 59) return "Maybe a comb over";
+      if (s <= 94) return "Tempered fade";
+      if (s <= 129) return "Luscious Locs";
       return "Okay Rapunzel, chill out!!";
     }
 

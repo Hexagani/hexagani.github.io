@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Erica Sanford (Hex) — Creative UX, Web & Visual Playground." />
-  <title>Product Design | Erica Sanford (Hex)</title>
+  <meta name="description" content="Erica Sanford (Hex) — Product Designer (UX/UI) Portfolio." />
+  <title>Product Design (UX/UI) | Erica Sanford (Hex)</title>
   <style>
     :root {
       --bg-cream: #fffaf5;
@@ -129,7 +129,7 @@
     .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Hero */
-    header.hero { padding: 44px 0 24px; text-align: center; }
+    header.hero { padding: 44px 0 28px; text-align: center; }
 
     .pill-sticker {
       display: inline-block;
@@ -164,7 +164,7 @@
     }
 
     .hero p {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 22px;
       font-size: 1.05rem;
       color: var(--ink-muted);
@@ -172,7 +172,7 @@
 
     .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-    /* OPEN TO BADGE + 3 EVEN SLOWER ROCKETS GOING DIFFERENT DIRECTIONS */
+    /* Focused Open-To Badge + 3 Slow Rockets */
     .open-to-badge {
       position: relative;
       display: inline-flex;
@@ -258,212 +258,13 @@
       color: #7e22ce;
     }
 
-    /* "Day in the life as a RBT😭" ANIMATION */
-    .rbt-card-wrap {
-      margin: 18px 0 38px;
-      text-align: center;
-    }
-
-    .chase-stage {
-      position: relative;
-      height: 232px;
-      border-radius: 24px;
-      border: 3px solid var(--purple-soft);
-      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 68%, #a855f7 68%, #7e22ce 100%);
-      overflow: hidden;
-      box-shadow: var(--shadow-pop);
-    }
-
-    .chase-label {
-      position: absolute;
-      top: 10px;
-      left: 16px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #6b21a8;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #d8b4fe;
-      z-index: 8;
-    }
-
-    .rbt-actor {
-      position: absolute;
-      bottom: 74px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      user-select: none;
-    }
-
-    .rbt-emoji { font-size: 3.1rem; line-height: 1; }
-
-    .speech-bubble {
-      position: relative;
-      background: #ffffff;
-      color: var(--ink);
-      border: 2.5px solid #2a183b;
-      border-radius: 14px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      white-space: nowrap;
-      box-shadow: 3px 3px 0 #2a183b;
-    }
-
-    .rbt-kid {
-      left: 14%;
-      z-index: 4;
-      animation: kidSequence 12s ease-in-out infinite;
-    }
-
-    .kid-bubble-1,
-    .kid-bubble-2 {
-      position: absolute;
-      bottom: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: 0;
-    }
-
-    .kid-bubble-1 { animation: kidSpeakOne 12s ease-in-out infinite; }
-    .kid-bubble-2 { animation: kidSpeakTwo 12s ease-in-out infinite; }
-
-    .rbt-adult {
-      left: 62%;
-      z-index: 3;
-      animation: adultReact 12s ease-in-out infinite;
-    }
-
-    .adult-bubble {
-      position: absolute;
-      bottom: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: 0;
-      animation: adultSpeak 12s ease-in-out infinite;
-    }
-
-    .bonk-burst {
-      position: absolute;
-      top: 52px;
-      left: 58%;
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #ea580c;
-      background: #fef08a;
-      border: 2.5px solid #2a183b;
-      padding: 4px 11px;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #2a183b;
-      opacity: 0;
-      transform: scale(0.4) rotate(-10deg);
-      animation: bonkShow 12s ease-in-out infinite;
-      z-index: 6;
-    }
-
-    /* Clean Blue & Green Gradient Caption (no harsh black stroke) */
-    .rbt-purple-banner {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 16px;
-      z-index: 7;
-    }
-
-    .rbt-caption {
-      font-family: "Arial Black", "Impact", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(1rem, 3.1vw, 1.5rem);
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1.15;
-      background: linear-gradient(90deg, #38bdf8, #4ade80, #2dd4bf, #60a5fa, #86efac, #38bdf8);
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 3px rgba(15, 6, 30, 0.55));
-      opacity: 0;
-      transform: translateY(10px) scale(0.95);
-      animation:
-        colorShift 2.5s ease-in-out infinite,
-        captionReveal 12s ease-in-out infinite;
-    }
-
-    @keyframes kidSequence {
-      0%, 38%   { left: 14%; transform: translateY(0) rotate(0deg); opacity: 1; }
-      42%       { left: 53%; transform: translateY(-10px) rotate(12deg); opacity: 1; }
-      46%       { left: 50%; transform: translateY(0) rotate(-6deg); opacity: 1; }
-      55%       { left: 115%; transform: translateY(-8px) rotate(8deg); opacity: 1; }
-      56%, 94%  { left: 115%; opacity: 0; }
-      95%, 100% { left: 14%; opacity: 1; }
-    }
-
-    @keyframes kidSpeakOne {
-      0%, 2%    { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
-      4%, 14%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-      16%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
-    }
-
-    @keyframes adultSpeak {
-      0%, 14%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
-      16%, 28%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-      30%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
-    }
-
-    @keyframes kidSpeakTwo {
-      0%, 28%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
-      30%, 40%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-      42%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
-    }
-
-    @keyframes adultReact {
-      0%, 40%   { transform: rotate(0deg) translateY(0); }
-      43%       { transform: rotate(20deg) translateY(-14px); }
-      47%       { transform: rotate(-10deg) translateY(0); }
-      52%, 100% { transform: rotate(0deg) translateY(0); }
-    }
-
-    @keyframes bonkShow {
-      0%, 40%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-      43%, 51%  { opacity: 1; transform: scale(1.12) rotate(6deg); }
-      54%, 100% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-    }
-
-    @keyframes captionReveal {
-      0%, 51%   { opacity: 0; transform: translateY(10px) scale(0.95); }
-      56%, 94%  { opacity: 1; transform: translateY(0) scale(1); }
-      98%, 100% { opacity: 0; transform: translateY(10px) scale(0.95); }
-    }
-
-    @media (max-width: 600px) {
-      .rbt-kid { left: 8%; }
-      .rbt-adult { left: 66%; }
-      .speech-bubble { font-size: 0.7rem; padding: 5px 8px; }
-      @keyframes kidSequence {
-        0%, 38%   { left: 8%; transform: translateY(0) rotate(0deg); opacity: 1; }
-        42%       { left: 52%; transform: translateY(-10px) rotate(12deg); opacity: 1; }
-        46%       { left: 48%; transform: translateY(0) rotate(-6deg); opacity: 1; }
-        55%       { left: 118%; transform: translateY(-8px) rotate(8deg); opacity: 1; }
-        56%, 94%  { left: 118%; opacity: 0; }
-        95%, 100% { left: 8%; opacity: 1; }
-      }
-    }
-
     /* Filter Chips */
     .filter-strip {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 10px 0 28px;
+      margin: 12px 0 28px;
     }
 
     .filter-chip {
@@ -487,16 +288,12 @@
       transform: translateY(-2px);
     }
 
-    /* Clean 2x2 Showcase Grid */
+    /* Showcase Grid (5 cards: clean responsive grid) */
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
       padding-bottom: 42px;
-    }
-
-    @media (max-width: 720px) {
-      .showcase-grid { grid-template-columns: 1fr; }
     }
 
     .design-card {
@@ -517,6 +314,7 @@
     .card-top-purple { background: linear-gradient(135deg, #ede9fe, #fae8ff); }
     .card-top-yellow { background: linear-gradient(135deg, #fef9c3, #ffedd5); }
     .card-top-orange { background: linear-gradient(135deg, #ffedd5, #f3e8ff); }
+    .card-top-dark { background: linear-gradient(135deg, #1b0836, #4c114f); }
 
     .card-visual {
       position: relative;
@@ -552,7 +350,46 @@
       pointer-events: none;
     }
 
-    .visual-emoji { font-size: 3.6rem; }
+    .bts-mock-preview {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(16, 8, 26, 0.85);
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      color: #f3e8ff;
+      text-align: center;
+    }
+
+    .bts-mock-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #c084fc, #f472b6, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .bts-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bts-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+    }
+
+    .visual-emoji { font-size: 3.4rem; }
 
     .card-content {
       padding: 22px;
@@ -632,13 +469,54 @@
       100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--crot)) scale(0.6); }
     }
 
-    /* STEP ON A SQUARE, SHAVE YOUR HAIR ARCADE */
+    /* Interactive Pastel Palette Playground */
+    .palette-section {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      margin-bottom: 42px;
+      box-shadow: var(--shadow-pop);
+      text-align: center;
+    }
+
+    .palette-section h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+    .palette-section p { color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .color-pill {
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 16px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(42, 24, 59, 0.08);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .color-pill:hover { transform: translateY(-4px) rotate(-1deg); }
+
+    .copy-toast {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #9333ea;
+      min-height: 20px;
+    }
+
+    /* Arcade Section placed at the bottom so UX work leads */
     .arcade-section {
       background: #ffffff;
       border: 3px solid var(--purple-soft);
       border-radius: 26px;
       padding: 24px;
-      margin-bottom: 42px;
+      margin-bottom: 52px;
       box-shadow: var(--shadow-pop);
       text-align: center;
     }
@@ -705,47 +583,6 @@
       margin-bottom: 14px;
     }
 
-    /* Interactive Pastel Palette Playground */
-    .palette-section {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      margin-bottom: 52px;
-      box-shadow: var(--shadow-pop);
-      text-align: center;
-    }
-
-    .palette-section h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
-    .palette-section p { color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 18px; }
-
-    .swatch-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 12px;
-    }
-
-    .color-pill {
-      border: 2px solid #ffffff;
-      border-radius: 16px;
-      padding: 16px 10px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(42, 24, 59, 0.08);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .color-pill:hover { transform: translateY(-4px) rotate(-1deg); }
-
-    .copy-toast {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #9333ea;
-      min-height: 20px;
-    }
-
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -763,7 +600,9 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: #ffffff;
       border-radius: 24px;
       border: 3px solid var(--purple-soft);
@@ -820,6 +659,22 @@
 
     .process-row strong { color: #6b21a8; }
 
+    .wireframe-box {
+      margin: 12px 0 6px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px dashed #c084fc;
+      background: #fffaf5;
+      text-align: center;
+    }
+
+    .wireframe-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b21a8;
+      margin-top: 6px;
+    }
+
     footer {
       border-top: 2px dashed var(--border);
       padding: 28px 0 44px;
@@ -837,7 +692,7 @@
   <nav class="topbar">
     <div class="container">
       <div class="nav-inner">
-        <span class="brand-tag">Hex &bull; Product &amp; Visual Design</span>
+        <span class="brand-tag">Hex &bull; Product Design (UX/UI)</span>
         <div class="nav-links">
           <a class="btn-playful" href="index.html">&larr; Main Portfolio</a>
           <a class="btn-playful primary" href="mailto:esanford1412@gmail.com">Say Hi!</a>
@@ -848,21 +703,21 @@
 
   <header class="hero">
     <div class="container">
-      <span class="pill-sticker">Color Outside the Lines &bull; Playful UX &amp; Code</span>
+      <span class="pill-sticker">Low-Text UX &bull; Wireframes &bull; Live Builds</span>
       <h1>Designing Products That Feel <span class="rainbow-word">Bright, Creative &amp; Fun</span></h1>
       <p>
-        From low-text learning aids and wireframes to bold storefronts and interactive mini-games—here’s the playful side of how I build.
+        From low-text learning aids and low-fi wireframes to bold storefronts, dark-mode tribute builds, and interactive mini-games—here is how I turn real user needs into shipped experiences.
       </p>
       <div class="hero-actions">
-        <a class="btn-playful primary" href="#arcade">Play Mini-Game 👀</a>
-        <a class="btn-playful" href="#work">Explore Work &darr;</a>
+        <a class="btn-playful primary" href="#work">Explore Work &darr;</a>
+        <a class="btn-playful" href="#arcade">Play Mini-Game</a>
         <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
       </div>
 
-      <!-- OPEN TO BADGE + 3 EVEN SLOWER ROCKETS -->
+      <!-- Focused Badge + 3 Slow Rockets -->
       <div class="open-to-badge" tabindex="0">
         <span class="status-dot" aria-hidden="true"></span>
-        Open to Remote UI/UX, Creative Web Dev &amp; Ops Roles
+        Open to Remote Product Designer (UX/UI) Roles
 
         <svg class="rocket-svg rocket-1" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path d="M32 6C42 14 46 28 46 40H18C18 28 22 14 32 6Z" fill="#9333ea" stroke="#2a183b" stroke-width="3"/>
@@ -888,72 +743,48 @@
           <path d="M25 40C25 49 32 58 32 58C32 58 39 49 39 40H25Z" fill="#facc15"/>
         </svg>
       </div>
-      <p class="hover-hint">Don't forget to hover over the buttons, you never know what you'll find 🪄</p>
+      <p class="hover-hint">Tip: Hover over the buttons for subtle surprises.</p>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- DAY IN THE LIFE AS A RBT ANIMATION -->
-    <div class="rbt-card-wrap">
-      <div class="chase-stage" aria-label="Day in the life as a RBT animation">
-        <span class="chase-label">Day in the life as a RBT😭</span>
-
-        <div class="rbt-actor rbt-kid">
-          <div class="speech-bubble kid-bubble-1">I want to go to the gym</div>
-          <div class="speech-bubble kid-bubble-2">Girl, I said gym!</div>
-          <span class="rbt-emoji" aria-hidden="true">🧒🏾</span>
-        </div>
-
-        <div class="rbt-actor rbt-adult">
-          <div class="speech-bubble adult-bubble">It's not our gym time fren</div>
-          <span class="rbt-emoji" aria-hidden="true">👩🏾</span>
-        </div>
-
-        <div class="bonk-burst" aria-hidden="true">BONK! 💫</div>
-
-        <div class="rbt-purple-banner">
-          <span class="rbt-caption">These kids are gonna be the death of me lawddd!!</span>
-        </div>
-      </div>
-    </div>
-
     <div id="work" class="filter-strip" role="group" aria-label="Filter projects by style">
-      <button class="filter-chip active" data-filter="all" type="button">All Vibes</button>
+      <button class="filter-chip active" data-filter="all" type="button">All Work</button>
       <button class="filter-chip" data-filter="illustration" type="button">Illustration &amp; UX</button>
       <button class="filter-chip" data-filter="web" type="button">Interactive Web</button>
       <button class="filter-chip" data-filter="branding" type="button">Brands &amp; Storefronts</button>
     </div>
 
     <section class="showcase-grid" id="showcase-grid">
-      <!-- Card 1: Cookie Jar with Zoom Lightbox -->
+      <!-- Card 1: Cookie Jar Case Study (Includes Inline Low-Fi Wireframe in Modal) -->
       <article class="design-card" data-category="illustration">
         <div class="card-visual card-top-yellow clickable-img" id="cookieVisual" title="Click to zoom in on Cookie Jar Reward System">
-          <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪✨</span>';" />
+          <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪</span>';" />
           <span class="zoom-hint">Click to zoom in</span>
         </div>
         <div class="card-content">
           <div>
-            <span class="card-kicker kicker-yellow">Low-Text UX &bull; Early Learners</span>
+            <span class="card-kicker kicker-yellow">Case Study &bull; Low-Text UX</span>
             <h3>Cookie Jar Reward System</h3>
             <p>A joyful 20-slot visual progress board and 30 custom character tokens crafted so young learners (ages 3–5) can celebrate milestones without heavy reading.</p>
             <div class="tag-row">
+              <span class="mini-tag">Wireframing</span>
               <span class="mini-tag">Adobe Illustrator</span>
               <span class="mini-tag">Gamified UX</span>
-              <span class="mini-tag">Print &amp; Cut</span>
             </div>
           </div>
           <div class="card-actions">
             <button class="btn-playful primary view-full-btn" type="button" data-src="images/token-board.jpg" data-title="Cookie Jar Reward System">Zoom In</button>
-            <button class="btn-playful outline process-btn" type="button" data-project="cookie" data-animals="🐷,🦆,🐻‍❄️">Peek Process 👀</button>
+            <button class="btn-playful outline process-btn" type="button" data-project="cookie" data-animals="🐷,🦆,🐻‍❄️">Peek Case Study</button>
           </div>
         </div>
       </article>
 
-      <!-- Card 2: Clickable Full-View Climbing Guide -->
+      <!-- Card 2: Safe-Play Climbing Guide -->
       <article class="design-card" data-category="illustration">
         <div class="card-visual card-top-purple clickable-img" id="climbingVisual" title="Click to view full Climbing Guide">
-          <img id="climbingImg" src="images/climbing-guide.jpg" alt="Safe-Play Climbing Guide" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🧗🏾‍♀️✅</span>';" />
+          <img id="climbingImg" src="images/climbing-guide.jpg" alt="Safe-Play Climbing Guide" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🧗🏾‍♀️</span>';" />
           <span class="zoom-hint">Click to view full guide</span>
         </div>
         <div class="card-content">
@@ -969,7 +800,7 @@
           </div>
           <div class="card-actions">
             <button class="btn-playful primary view-full-btn" type="button" data-src="images/climbing-guide.jpg" data-title="Safe-Play Climbing Guide">View Full Guide</button>
-            <button class="btn-playful outline process-btn" type="button" data-project="climbing" data-animals="🐴,🐆,🦊">Peek Process 👀</button>
+            <button class="btn-playful outline process-btn" type="button" data-project="climbing" data-animals="🐴,🐆,🦊">Peek Process</button>
           </div>
         </div>
       </article>
@@ -977,7 +808,7 @@
       <!-- Card 3: Eeveelution Dex -->
       <article class="design-card" data-category="web">
         <div class="card-visual card-top-purple clickable-img" id="eeveeVisual" title="Click to zoom in on Eeveelution Dex">
-          <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
+          <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈</span>';" />
           <span class="zoom-hint">Click to zoom in</span>
         </div>
         <div class="card-content">
@@ -993,7 +824,7 @@
           </div>
           <div class="card-actions">
             <a class="btn-playful primary" href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">Open Live App &rarr;</a>
-            <button class="btn-playful outline process-btn" type="button" data-project="eevee" data-animals="🦊,🐱,🐶">Peek Process 👀</button>
+            <button class="btn-playful outline process-btn" type="button" data-project="eevee" data-animals="🦊,🐱,🐶">Peek Process</button>
           </div>
         </div>
       </article>
@@ -1001,7 +832,7 @@
       <!-- Card 4: Empowered by Krissy -->
       <article class="design-card" data-category="branding">
         <div class="card-visual card-top-orange clickable-img" id="empoweredVisual" title="Click to view full ad">
-          <img src="images/Empowered-ad-2.jpg" alt="Empowered by Krissy — Small-batch candles and genuine crystals" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🕯️💜</span>';" />
+          <img src="images/Empowered-ad-2.jpg" alt="Empowered by Krissy — Small-batch candles and genuine crystals" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🕯️</span>';" />
           <span class="zoom-hint">Click to view full image</span>
         </div>
         <div class="card-content">
@@ -1017,30 +848,34 @@
           </div>
           <div class="card-actions">
             <a class="btn-playful primary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Preview Boutique &rarr;</a>
-            <button class="btn-playful outline process-btn" type="button" data-project="empowered" data-animals="🦋,🐆,🕊️">Peek Process 👀</button>
+            <button class="btn-playful outline process-btn" type="button" data-project="empowered" data-animals="🦋,🐆,🕊️">Peek Process</button>
           </div>
         </div>
       </article>
-    </section>
 
-    <!-- HARDER JUMP MINI-GAME WITH SOUND FX -->
-    <section id="arcade" class="arcade-section">
-      <h2>Step on a square, shave your hair👀</h2>
-      <p class="sub">Tap the game box (or press <strong>Space / Up Arrow</strong>). Watch out—<strong>double squares</strong> pop up and speed ramps up fast!</p>
-
-      <div class="score-hud">
-        <span class="hud-pill">Score: <span id="scoreVal">0</span></span>
-        <span class="hud-pill">Best: <span id="bestVal">0</span></span>
-        <span class="hud-pill">Speed: <span id="speedVal">1.0x</span></span>
-        <button id="soundToggle" class="sound-pill" type="button">🔊 Sound: ON</button>
-      </div>
-
-      <div class="game-canvas-wrap" id="gameWrap" title="Click or tap to jump!">
-        <canvas id="jumpCanvas" width="680" height="220"></canvas>
-      </div>
-
-      <div id="roastBox" class="roast-box" aria-live="polite">Hit Start (or press Space) — protect your hairline 👀</div>
-      <button id="startGameBtn" class="btn-playful primary" type="button">Start / Restart Game</button>
+      <!-- Card 5: Codename: BTS (Dark-Mode Tribute Build) -->
+      <article class="design-card" data-category="web">
+        <div class="card-visual card-top-dark clickable-img" id="btsVisual" title="Click to view Codename: BTS preview">
+          <img src="images/codename-bts.jpg" alt="Codename: BTS Dark-Mode Web Page" onerror="this.outerHTML='<div class=&quot;bts-mock-preview&quot;><div class=&quot;bts-mock-title&quot;>CODENAME: BTS</div><div class=&quot;bts-badge-row&quot;><span class=&quot;bts-badge&quot;>Flexbox Grid</span><span class=&quot;bts-badge&quot;>Dark Mode UI</span><span class=&quot;bts-badge&quot;>Hover States</span></div></div>';" />
+          <span class="zoom-hint">Click to zoom in</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-purple">Dark-Mode UI &bull; Front-End Build</span>
+            <h3>Codename: BTS</h3>
+            <p>A custom dark-mode tribute web page built from scratch to practice responsive Flexbox badge rows, clean typographic hierarchy, and interactive button hover states.</p>
+            <div class="tag-row">
+              <span class="mini-tag">HTML5 / CSS3</span>
+              <span class="mini-tag">Flexbox Layout</span>
+              <span class="mini-tag">UI Micro-interactions</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-playful primary" href="https://github.com/hexagani" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+            <button class="btn-playful outline process-btn" type="button" data-project="bts" data-animals="💜,🦋,✨">Peek Process</button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Interactive Pastel Palette Playground -->
@@ -1058,15 +893,36 @@
       <div id="copy-toast" class="copy-toast" aria-live="polite"></div>
     </section>
 
+    <!-- MINI-GAME AT BOTTOM SO UX WORK LEADS -->
+    <section id="arcade" class="arcade-section">
+      <h2>Bonus Arcade: Step on a square, shave your hair</h2>
+      <p class="sub">Tap the game box (or press <strong>Space / Up Arrow</strong>). Watch out—<strong>double squares</strong> pop up and speed ramps up fast!</p>
+
+      <div class="score-hud">
+        <span class="hud-pill">Score: <span id="scoreVal">0</span></span>
+        <span class="hud-pill">Best: <span id="bestVal">0</span></span>
+        <span class="hud-pill">Speed: <span id="speedVal">1.0x</span></span>
+        <button id="soundToggle" class="sound-pill" type="button">Sound: ON</button>
+      </div>
+
+      <div class="game-canvas-wrap" id="gameWrap" title="Click or tap to jump!">
+        <canvas id="jumpCanvas" width="680" height="220"></canvas>
+      </div>
+
+      <div id="roastBox" class="roast-box" aria-live="polite">Hit Start (or press Space) — protect your hairline!</div>
+      <button id="startGameBtn" class="btn-playful primary" type="button">Start / Restart Game</button>
+    </section>
+
   </main>
 
-  <!-- PROCESS MODAL -->
+  <!-- PROCESS / CASE STUDY MODAL -->
   <div class="modal-backdrop" id="processModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="processTitle">
       <button class="modal-close" type="button" id="closeProcess" aria-label="Close modal">&times;</button>
       <h3 id="processTitle">Project Process</h3>
       <div class="process-row"><strong>Problem:</strong> <span id="processProblem"></span></div>
       <div class="process-row"><strong>Tools:</strong> <span id="processTools"></span></div>
+      <div id="processExtra"></div>
       <div class="process-row"><strong>Outcome:</strong> <span id="processOutcome"></span></div>
     </div>
   </div>
@@ -1082,7 +938,7 @@
 
   <footer>
     <div class="container">
-      <p>Erica Sanford (Hex) &bull; Creative UX, Web &amp; Visual Playground &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
+      <p>Erica Sanford (Hex) &bull; Product Designer (UX/UI) &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
     </div>
   </footer>
 
@@ -1108,14 +964,14 @@
         const hex = pill.dataset.hex;
         try {
           await navigator.clipboard.writeText(hex);
-          toast.textContent = `Copied ${hex} to your clipboard! ✨`;
+          toast.textContent = `Copied ${hex} to your clipboard!`;
         } catch {
           toast.textContent = `Selected ${hex}!`;
         }
       });
     });
 
-    /* 3. Animal + Confetti Burst Helper + "Peek Process" Modal */
+    /* 3. Animal + Confetti Burst Helper + Case Study / Process Modal */
     const confettiColors = ["#c084fc", "#facc15", "#fb923c", "#4ade80", "#38bdf8", "#f472b6"];
 
     function spawnAnimalsAndConfetti(button) {
@@ -1155,30 +1011,60 @@
       }
     }
 
+    const cookieWireframeSVG = `
+      <div class="wireframe-box">
+        <svg viewBox="0 0 420 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Low-fidelity wireframe of the 20-slot Cookie Jar reward board">
+          <rect x="6" y="6" width="408" height="193" rx="14" fill="#ffffff" stroke="#7e22ce" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="105" y="18" width="210" height="24" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+          <text x="210" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#581c87">[HEADER: MY COOKIE JAR]</text>
+          <rect x="28" y="54" width="364" height="92" rx="12" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5"/>
+          <text x="210" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#6b21a8">20-SLOT GRID (4 x 5) — LARGE TOUCH/VELCRO TARGETS</text>
+          <g fill="#ffffff" stroke="#9333ea" stroke-width="1.4" stroke-dasharray="3 2">
+            <circle cx="80" cy="90" r="11"/><circle cx="145" cy="90" r="11"/><circle cx="210" cy="90" r="11"/><circle cx="275" cy="90" r="11"/><circle cx="340" cy="90" r="11"/>
+            <circle cx="80" cy="122" r="11"/><circle cx="145" cy="122" r="11"/><circle cx="210" cy="122" r="11"/><circle cx="275" cy="122" r="11"/><circle cx="340" cy="122" r="11"/>
+          </g>
+          <rect x="28" y="156" width="364" height="30" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+          <text x="210" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">[TOKEN BANK: 30 CUSTOM CHARACTER TOKENS]</text>
+        </svg>
+        <div class="wireframe-caption">Low-fidelity wireframe: simplified header, high-spacing 20-slot grid, and bottom token bank so young learners can place tokens independently.</div>
+      </div>
+    `;
+
     const processDetails = {
       cookie: {
-        title: "Cookie Jar Reward System",
+        title: "Cookie Jar Reward System (Case Study)",
         problem: "Young learners (ages 3–5) needed an instant, motivating way to track progress during sessions without relying on reading-heavy charts.",
-        tools: "Adobe Illustrator, Print-and-Cut Layout, Gamified Visual UX",
+        tools: "Low-Fi Wireframing, Adobe Illustrator, Print-and-Cut Layout, Gamified Visual UX",
+        extraHtml: cookieWireframeSVG + `<div class="process-row"><strong>What I Observed &amp; Changed:</strong> Early crowded rows made placing tokens frustrating for small hands. Widening slot spacing and moving extra tokens into a single bottom bank reduced friction and boosted independent use.</div>`,
         outcome: "Delivered a 20-slot visual reward board paired with 30 custom character tokens that kids can place themselves to celebrate each win."
       },
       climbing: {
         title: "Safe-Play Climbing Guide",
         problem: "During active play, a young learner needed unmistakable visual cues distinguishing safe climbing equipment from off-limits structures.",
         tools: "Visual Communication Design, High-Contrast Iconography, Print Layout",
+        extraHtml: "",
         outcome: "Separated 'Can't Climb' items (swing frame & plastic pirate ship) with oversized red X marks from 'Can Climb' equipment (climbing dome & rock wall) for zero-confusion guidance."
       },
       eevee: {
         title: "Eeveelution Dex",
         problem: "Fans browsing evolution requirements often run into cluttered tables and ad-heavy wiki pages on mobile screens.",
         tools: "HTML5, CSS3 (3D Transforms & Grid), Vanilla JS, Canvas 2D, localStorage",
+        extraHtml: "",
         outcome: "Built a clean, mobile-first interactive directory with elemental particle effects, instant filtering, and dual-mode progress tracking."
       },
       empowered: {
         title: "Empowered by Krissy",
         problem: "A growing small business needed one cohesive storefront to showcase hair care, soy candles, bracelets, and upcoming crystal restocks without feeling boxed into a single niche.",
         tools: "HTML5, CSS3 Animations, Vanilla JS, Responsive E-Commerce UI",
+        extraHtml: "",
         outcome: "Launched a standalone boutique with category filters, a persistent shopping bag drawer, VIP crystal waitlist, and direct checkout inquiry pre-fill."
+      },
+      bts: {
+        title: "Codename: BTS",
+        problem: "Wanted to design and code a sleek, dark-mode tribute page that organizes fandom milestones and interactive links cleanly without overwhelming mobile layouts.",
+        tools: "HTML5, CSS3 (Flexbox Badge Rows, Custom Hover States), Dark-Mode UI",
+        extraHtml: "",
+        outcome: "Shipped a responsive dark-mode experience demonstrating clean component spacing, Flexbox wrapping, and polished hover micro-interactions."
       }
     };
 
@@ -1192,6 +1078,7 @@
           document.getElementById("processTitle").textContent = info.title;
           document.getElementById("processProblem").textContent = info.problem;
           document.getElementById("processTools").textContent = info.tools;
+          document.getElementById("processExtra").innerHTML = info.extraHtml || "";
           document.getElementById("processOutcome").textContent = info.outcome;
           processModal.classList.add("open");
           processModal.setAttribute("aria-hidden", "false");
@@ -1211,7 +1098,7 @@
       }
     });
 
-    /* 4. Full-View Image Lightbox (All 4 Cards) */
+    /* 4. Full-View Image Lightbox */
     const lightboxModal = document.getElementById("lightboxModal");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxTitle = document.getElementById("lightboxTitle");
@@ -1226,17 +1113,17 @@
     document.getElementById("cookieVisual").addEventListener("click", () => {
       openLightbox("images/token-board.jpg", "Cookie Jar Reward System");
     });
-
     document.getElementById("climbingVisual").addEventListener("click", () => {
       openLightbox("images/climbing-guide.jpg", "Safe-Play Climbing Guide");
     });
-
     document.getElementById("eeveeVisual").addEventListener("click", () => {
       openLightbox("images/eeveelution-dex.jpg", "Eeveelution Dex");
     });
-
     document.getElementById("empoweredVisual").addEventListener("click", () => {
       openLightbox("images/Empowered-ad-2.jpg", "Empowered by Krissy");
+    });
+    document.getElementById("btsVisual").addEventListener("click", () => {
+      openLightbox("images/codename-bts.jpg", "Codename: BTS");
     });
 
     document.querySelectorAll(".view-full-btn").forEach((btn) => {
@@ -1257,7 +1144,7 @@
       }
     });
 
-    /* 5. Retro Sound FX Engine (Web Audio API + Upbeat "Close one!") */
+    /* 5. Retro Sound FX Engine */
     let soundOn = true;
     let audioCtx = null;
     const soundBtn = document.getElementById("soundToggle");
@@ -1267,14 +1154,12 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (AudioContext) audioCtx = new AudioContext();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     }
 
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
-      soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
       soundBtn.classList.toggle("muted", !soundOn);
     });
 
@@ -1349,7 +1234,7 @@
       window.speechSynthesis.speak(line);
     }
 
-    /* 6. Harder "Step on a square, shave your hair" Game */
+    /* 6. "Step on a square, shave your hair" Game */
     const canvas = document.getElementById("jumpCanvas");
     const ctx = canvas.getContext("2d");
     const scoreEl = document.getElementById("scoreVal");

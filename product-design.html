@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Erica Sanford (Hex) — Product Design, Visual Systems & Playful UX/UI Portfolio." />
+  <meta name="description" content="Erica Sanford (Hex) — Playful Product Design, Visual Systems & Interactive Arcade." />
   <title>Product Design | Erica Sanford (Hex)</title>
   <style>
     :root {
@@ -26,16 +26,8 @@
       --shadow-pop: 0 12px 28px rgba(147, 51, 234, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -57,7 +49,7 @@
       padding: 0 18px;
     }
 
-    /* Animated Color-Shifting Buttons (Empowered-style) */
+    /* Animated Color-Shifting Buttons */
     @keyframes colorShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -101,22 +93,17 @@
       text-shadow: 0 1px 3px rgba(42, 24, 59, 0.35);
     }
 
-    .btn-playful:active {
-      transform: scale(0.97);
-    }
+    .btn-playful:active { transform: scale(0.97); }
 
     /* Top Nav */
-    .topbar {
-      padding: 18px 0 0;
-    }
-
+    .topbar { padding: 18px 0 0; }
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
       border: 2px solid var(--border);
       border-radius: 999px;
@@ -127,24 +114,16 @@
     .brand-tag {
       font-weight: 900;
       font-size: 1rem;
-      letter-spacing: -0.01em;
       background: linear-gradient(90deg, var(--purple), var(--orange-deep), #eab308);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Hero */
-    header.hero {
-      padding: 52px 0 38px;
-      text-align: center;
-    }
+    header.hero { padding: 48px 0 28px; text-align: center; }
 
     .pill-sticker {
       display: inline-block;
@@ -157,7 +136,7 @@
       text-transform: uppercase;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       transform: rotate(-1.5deg);
       box-shadow: 0 4px 0 rgba(250, 204, 21, 0.45);
     }
@@ -167,7 +146,6 @@
       font-weight: 900;
       line-height: 1.12;
       margin-bottom: 14px;
-      color: var(--ink);
     }
 
     .hero h1 .rainbow-word {
@@ -181,25 +159,125 @@
 
     .hero p {
       max-width: 680px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       font-size: 1.05rem;
       color: var(--ink-muted);
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    /* CONTINUOUS CARTOON SLAPSTICK CHASE STRIP */
+    .chase-stage {
+      position: relative;
+      height: 128px;
+      margin: 18px 0 36px;
+      border-radius: 22px;
+      border: 3px solid var(--purple-soft);
+      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 68%, #d8b4fe 68%, #c084fc 100%);
+      overflow: hidden;
+      box-shadow: var(--shadow-pop);
     }
 
-    /* Interactive Vibe / Filter Strip */
+    .chase-label {
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b21a8;
+      background: rgba(255,255,255,0.75);
+      padding: 2px 10px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    .actor {
+      position: absolute;
+      bottom: 22px;
+      font-size: 2.6rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .runner-mouse {
+      animation: mouseZoom 5.5s linear infinite;
+      z-index: 2;
+    }
+
+    .chaser-cat {
+      animation: catChaseBonk 5.5s linear infinite;
+      z-index: 3;
+    }
+
+    .bonk-pan {
+      position: absolute;
+      bottom: 52px;
+      left: 62%;
+      font-size: 2.1rem;
+      opacity: 0;
+      transform-origin: bottom right;
+      animation: panBonk 5.5s ease-in-out infinite;
+      z-index: 4;
+    }
+
+    .bonk-bubble {
+      position: absolute;
+      top: 16px;
+      left: 56%;
+      background: #ffffff;
+      color: #ea580c;
+      border: 2.5px solid #2a183b;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: scale(0.5) rotate(-8deg);
+      animation: bubblePop 5.5s ease-in-out infinite;
+      z-index: 5;
+      box-shadow: 3px 3px 0 #2a183b;
+    }
+
+    @keyframes mouseZoom {
+      0% { left: 10%; transform: scaleX(-1) translateY(0); }
+      25% { left: 38%; transform: scaleX(-1) translateY(-10px); }
+      50% { left: 68%; transform: scaleX(-1) translateY(0); }
+      75% { left: 88%; transform: scaleX(-1) translateY(-8px); }
+      100% { left: 112%; transform: scaleX(-1) translateY(0); }
+    }
+
+    @keyframes catChaseBonk {
+      0% { left: -10%; transform: scaleX(-1) translateY(0) rotate(0deg); }
+      44% { left: 54%; transform: scaleX(-1) translateY(-8px) rotate(0deg); }
+      52% { left: 58%; transform: scaleX(-1) translateY(0) rotate(-25deg); } /* BONK! */
+      60% { left: 55%; transform: scaleX(-1) translateY(-18px) rotate(22deg); }
+      68% { left: 53%; transform: scaleX(-1) translateY(0) rotate(-18deg); }
+      78% { left: 48%; transform: scaleX(1) translateY(-4px) rotate(0deg); }
+      100% { left: 105%; transform: scaleX(-1) translateY(0) rotate(0deg); }
+    }
+
+    @keyframes panBonk {
+      0%, 44% { opacity: 0; transform: rotate(40deg) scale(0.6); }
+      49% { opacity: 1; transform: rotate(-28deg) scale(1.2); }
+      55% { opacity: 1; transform: rotate(10deg) scale(1); }
+      63%, 100% { opacity: 0; transform: rotate(40deg) scale(0.6); }
+    }
+
+    @keyframes bubblePop {
+      0%, 46% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+      50%, 64% { opacity: 1; transform: scale(1.08) rotate(5deg); }
+      70%, 100% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+    }
+
+    /* Filter Chips */
     .filter-strip {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 10px 0 32px;
+      margin: 10px 0 28px;
     }
 
     .filter-chip {
@@ -211,7 +289,7 @@
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.18s ease, background 0.2s ease;
     }
 
     .filter-chip.active,
@@ -220,7 +298,6 @@
       background-size: 280% 280%;
       animation: colorShift 2.8s ease-in-out infinite;
       border-color: #ffffff;
-      color: var(--ink);
       transform: translateY(-2px);
     }
 
@@ -229,7 +306,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
-      padding-bottom: 48px;
+      padding-bottom: 42px;
     }
 
     .design-card {
@@ -245,10 +322,7 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
     }
 
-    .design-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--orange);
-    }
+    .design-card:hover { transform: translateY(-6px); border-color: var(--orange); }
 
     .card-top-purple { background: linear-gradient(135deg, #ede9fe, #fae8ff); }
     .card-top-yellow { background: linear-gradient(135deg, #fef9c3, #ffedd5); }
@@ -256,7 +330,7 @@
 
     .card-visual {
       padding: 18px;
-      min-height: 210px;
+      min-height: 205px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,18 +339,14 @@
 
     .card-visual img {
       width: 100%;
-      height: 200px;
+      height: 195px;
       object-fit: cover;
       object-position: top center;
       border-radius: 14px;
       border: 2px solid #ffffff;
-      box-shadow: 0 8px 18px rgba(42, 24, 59, 0.12);
     }
 
-    .visual-emoji {
-      font-size: 3.8rem;
-      filter: drop-shadow(0 6px 12px rgba(42, 24, 59, 0.18));
-    }
+    .visual-emoji { font-size: 3.8rem; }
 
     .card-content {
       padding: 22px;
@@ -303,26 +373,10 @@
     .kicker-yellow { background: #fef08a; color: #854d0e; }
     .kicker-orange { background: #fed7aa; color: #9a3412; }
 
-    .card-content h3 {
-      font-size: 1.28rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
+    .card-content h3 { font-size: 1.28rem; font-weight: 900; margin-bottom: 6px; }
+    .card-content p { font-size: 0.92rem; color: var(--ink-muted); }
 
-    .card-content p {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 4px;
-    }
-
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
     .mini-tag {
       font-size: 0.74rem;
       font-weight: 700;
@@ -333,7 +387,66 @@
       border: 1px solid #e9d5ff;
     }
 
-    /* Interactive Color Palette Toy Box */
+    /* JUMP THE SQUARE MINI-GAME */
+    .arcade-section {
+      background: #ffffff;
+      border: 3px solid var(--purple-soft);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 42px;
+      box-shadow: var(--shadow-pop);
+      text-align: center;
+    }
+
+    .arcade-section h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 4px; }
+    .arcade-section .sub { color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+    .score-hud {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .hud-pill {
+      background: var(--bg-lavender);
+      color: #6b21a8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #d8b4fe;
+    }
+
+    .game-canvas-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #2a183b;
+      box-shadow: 0 6px 0 #2a183b;
+      background: #fef9c3;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #jumpCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .roast-box {
+      min-height: 28px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ea580c;
+      margin-bottom: 14px;
+    }
+
+    /* Interactive Pastel Palette Playground */
     .palette-section {
       background: #ffffff;
       border: 2px solid var(--border);
@@ -344,17 +457,8 @@
       text-align: center;
     }
 
-    .palette-section h2 {
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .palette-section p {
-      color: var(--ink-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
+    .palette-section h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+    .palette-section p { color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 18px; }
 
     .swatch-strip {
       display: grid;
@@ -373,9 +477,7 @@
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .color-pill:hover {
-      transform: translateY(-4px) rotate(-1deg);
-    }
+    .color-pill:hover { transform: translateY(-4px) rotate(-1deg); }
 
     .copy-toast {
       margin-top: 12px;
@@ -394,11 +496,7 @@
       font-weight: 600;
     }
 
-    footer a {
-      color: var(--purple);
-      font-weight: 800;
-      text-decoration: none;
-    }
+    footer a { color: var(--purple); font-weight: 800; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -420,19 +518,28 @@
       <span class="pill-sticker">Pastel Studio &bull; Zero Cookie-Cutter Layouts</span>
       <h1>Designing Products That Feel <span class="rainbow-word">Bright, Human &amp; Fun</span></h1>
       <p>
-        Not every project needs a dark theme! Here’s a look at my playful, approachable side—turning complex workflows, learning tools, and small-business ideas into colorful, easy-to-use experiences.
+        Not every project needs a dark theme! Here’s my playful, interactive side—mixing bright purple, yellow, and orange design systems with cartoon energy and a built-in mini-game.
       </p>
       <div class="hero-actions">
-        <a class="btn-playful primary" href="#work">Explore Projects &darr;</a>
+        <a class="btn-playful primary" href="#arcade">Play Mini-Game 🎮</a>
+        <a class="btn-playful" href="#work">Explore Work &darr;</a>
         <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn-playful" href="https://www.linkedin.com/in/erica-sanford-master-of-games14/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </header>
 
-  <main id="work" class="container">
+  <main class="container">
 
-    <div class="filter-strip" role="group" aria-label="Filter projects by style">
+    <!-- CONTINUOUS CARTOON CHASE STRIP (Original Tom & Jerry-style slapstick gag) -->
+    <div class="chase-stage" aria-label="Looping cartoon chase animation">
+      <span class="chase-label">Live Mood: Chasing Deadlines</span>
+      <span class="actor runner-mouse" aria-hidden="true">🐭🧀</span>
+      <span class="actor chaser-cat" aria-hidden="true">🐱</span>
+      <span class="bonk-pan" aria-hidden="true">🍳</span>
+      <span class="bonk-bubble" aria-hidden="true">BONK! 💫</span>
+    </div>
+
+    <div id="work" class="filter-strip" role="group" aria-label="Filter projects by style">
       <button class="filter-chip active" data-filter="all" type="button">All Vibes</button>
       <button class="filter-chip" data-filter="illustration" type="button">Illustration &amp; UX</button>
       <button class="filter-chip" data-filter="web" type="button">Interactive Web</button>
@@ -440,8 +547,6 @@
     </div>
 
     <section class="showcase-grid" id="showcase-grid">
-
-      <!-- CARD 1: Cookie Jar Token Board -->
       <article class="design-card" data-category="illustration">
         <div class="card-visual card-top-yellow">
           <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪✨</span>';" />
@@ -452,17 +557,14 @@
             <h3>Cookie Jar Reward System</h3>
             <p>A joyful 20-slot visual progress board and 30 custom character tokens crafted so young learners (ages 3–5) can celebrate milestones without heavy reading.</p>
           </div>
-          <div>
-            <div class="tag-row">
-              <span class="mini-tag">Adobe Illustrator</span>
-              <span class="mini-tag">Gamified UX</span>
-              <span class="mini-tag">Print &amp; Cut</span>
-            </div>
+          <div class="tag-row">
+            <span class="mini-tag">Adobe Illustrator</span>
+            <span class="mini-tag">Gamified UX</span>
+            <span class="mini-tag">Print &amp; Cut</span>
           </div>
         </div>
       </article>
 
-      <!-- CARD 2: Eeveelution Dex -->
       <article class="design-card" data-category="web">
         <div class="card-visual card-top-purple">
           <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
@@ -484,7 +586,6 @@
         </div>
       </article>
 
-      <!-- CARD 3: Empowered Boutique -->
       <article class="design-card" data-category="branding">
         <div class="card-visual card-top-orange">
           <span class="visual-emoji">🕯️💜</span>
@@ -505,7 +606,25 @@
           </div>
         </div>
       </article>
+    </section>
 
+    <!-- PLAYABLE JUMP THE SQUARE ARCADE -->
+    <section id="arcade" class="arcade-section">
+      <h2>Jump the Square! 🎮</h2>
+      <p class="sub">Tap the game box (or press <strong>Space / Up Arrow</strong>) to jump. It gets faster every square you clear!</p>
+
+      <div class="score-hud">
+        <span class="hud-pill">Score: <span id="scoreVal">0</span></span>
+        <span class="hud-pill">Best: <span id="bestVal">0</span></span>
+        <span class="hud-pill">Speed: <span id="speedVal">1.0x</span></span>
+      </div>
+
+      <div class="game-canvas-wrap" id="gameWrap" title="Click or tap to jump!">
+        <canvas id="jumpCanvas" width="680" height="220"></canvas>
+      </div>
+
+      <div id="roastBox" class="roast-box" aria-live="polite">Hit Start (or press Space) to prove you got hops 👀</div>
+      <button id="startGameBtn" class="btn-playful primary" type="button">Start / Restart Game</button>
     </section>
 
     <!-- Interactive Pastel Palette Playground -->
@@ -532,24 +651,21 @@
   </footer>
 
   <script>
-    // Filter Chips
+    /* 1. Filter Chips */
     const chips = document.querySelectorAll(".filter-chip");
     const cards = document.querySelectorAll(".design-card");
-
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         chips.forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         const filter = chip.dataset.filter;
-
         cards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.style.display = match ? "flex" : "none";
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
         });
       });
     });
 
-    // Copy Hex Swatches
+    /* 2. Copy Hex Swatches */
     const toast = document.getElementById("copy-toast");
     document.querySelectorAll(".color-pill").forEach((pill) => {
       pill.addEventListener("click", async () => {
@@ -562,6 +678,178 @@
         }
       });
     });
+
+    /* 3. Jump the Square Mini-Game */
+    const canvas = document.getElementById("jumpCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("scoreVal");
+    const bestEl = document.getElementById("bestVal");
+    const speedEl = document.getElementById("speedVal");
+    const roastBox = document.getElementById("roastBox");
+    const startBtn = document.getElementById("startGameBtn");
+    const gameWrap = document.getElementById("gameWrap");
+
+    const GROUND_Y = 180;
+    let bestScore = Number(localStorage.getItem("hexJumpBest") || 0);
+    bestEl.textContent = bestScore;
+
+    let running = false;
+    let gameOver = false;
+    let score = 0;
+    let baseSpeed = 5.2;
+    let speed = baseSpeed;
+    let rafId = null;
+
+    const player = { x: 80, y: GROUND_Y - 34, w: 34, h: 34, vy: 0, gravity: 0.72, jumpPower: -13.2, grounded: true };
+    let obstacle = { x: 700, y: GROUND_Y - 30, w: 28, h: 30, scored: false };
+
+    function getRoastMessage(s) {
+      if (s <= 10) return "that was embarrassing fren 😭";
+      if (s <= 30) return "you're not that athletic are you 😬";
+      if (s <= 57) return "Okay long jumper 👏";
+      if (s <= 89) return "Wait hold on, Olympic trials when?! 🏅";
+      return "Certified menace. Go touch some grass 🏆🔥";
+    }
+
+    function resetGame() {
+      score = 0;
+      speed = baseSpeed;
+      gameOver = false;
+      running = true;
+      player.y = GROUND_Y - player.h;
+      player.vy = 0;
+      player.grounded = true;
+      obstacle.x = canvas.width + 60;
+      obstacle.w = 24 + Math.random() * 14;
+      obstacle.h = 26 + Math.random() * 18;
+      obstacle.y = GROUND_Y - obstacle.h;
+      obstacle.scored = false;
+
+      scoreEl.textContent = "0";
+      speedEl.textContent = "1.0x";
+      roastBox.textContent = "Go go go! Jump over the squares!";
+      if (rafId) cancelAnimationFrame(rafId);
+      loop();
+    }
+
+    function jump() {
+      if (!running && !gameOver) {
+        resetGame();
+        return;
+      }
+      if (gameOver) {
+        resetGame();
+        return;
+      }
+      if (player.grounded) {
+        player.vy = player.jumpPower;
+        player.grounded = false;
+      }
+    }
+
+    function draw() {
+      // Sky background
+      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      sky.addColorStop(0, "#f3e8ff");
+      sky.addColorStop(1, "#fef9c3");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Ground strip
+      ctx.fillStyle = "#c084fc";
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.fillStyle = "#2a183b";
+      ctx.fillRect(0, GROUND_Y, canvas.width, 3);
+
+      // Player (Cute Purple Rounded Square with eyes)
+      ctx.fillStyle = "#9333ea";
+      ctx.strokeStyle = "#2a183b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(player.x, player.y, player.w, player.h, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Player eyes
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(player.x + 18, player.y + 8, 7, 7);
+      ctx.fillStyle = "#2a183b";
+      ctx.fillRect(player.x + 21, player.y + 10, 3, 4);
+
+      // Incoming Obstacle Square (Orange)
+      ctx.fillStyle = "#fb923c";
+      ctx.beginPath();
+      ctx.roundRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h, 5);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function update() {
+      // Player physics
+      player.vy += player.gravity;
+      player.y += player.vy;
+      if (player.y >= GROUND_Y - player.h) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      // Move obstacle
+      obstacle.x -= speed;
+      if (!obstacle.scored && obstacle.x + obstacle.w < player.x) {
+        obstacle.scored = true;
+        score += 1;
+        scoreEl.textContent = score;
+        speed = baseSpeed + Math.min(score * 0.16, 8.5);
+        speedEl.textContent = (speed / baseSpeed).toFixed(1) + "x";
+        if (score > bestScore) {
+          bestScore = score;
+          bestEl.textContent = bestScore;
+          localStorage.setItem("hexJumpBest", bestScore);
+        }
+      }
+
+      if (obstacle.x + obstacle.w < 0) {
+        obstacle.x = canvas.width + 40 + Math.random() * 140;
+        obstacle.w = 24 + Math.random() * 14;
+        obstacle.h = 26 + Math.random() * 20;
+        obstacle.y = GROUND_Y - obstacle.h;
+        obstacle.scored = false;
+      }
+
+      // Collision check
+      const hit =
+        player.x + 4 < obstacle.x + obstacle.w &&
+        player.x + player.w - 4 > obstacle.x &&
+        player.y + 4 < obstacle.y + obstacle.h &&
+        player.y + player.h - 4 > obstacle.y;
+
+      if (hit) {
+        running = false;
+        gameOver = true;
+        roastBox.textContent = `Score: ${score} — "${getRoastMessage(score)}"`;
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      if (running) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    startBtn.addEventListener("click", resetGame);
+    gameWrap.addEventListener("click", jump);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        jump();
+      }
+    });
+
+    // Initial idle frame
+    draw();
   </script>
 
 </body>

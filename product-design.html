@@ -3,18 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erica Sanford | Product Designer (UX/UI) &amp; Front-End Builder</title>
+  <meta name="description" content="Erica Sanford (Hex) — Product Design, Visual Systems & Playful UX/UI Portfolio." />
+  <title>Product Design | Erica Sanford (Hex)</title>
   <style>
     :root {
-      --bg: #0f0d15;
-      --surface: #181424;
-      --surface-elevated: #211c32;
-      --border: #2f2847;
-      --purple: #7c3aed;
-      --purple-light: #a78bfa;
-      --text: #f3f1f8;
-      --text-muted: #b6afc9;
-      --accent-glow: rgba(124, 58, 237, 0.22);
+      --bg-cream: #fffaf5;
+      --bg-lavender: #f3e8ff;
+      --bg-peach: #ffedd5;
+      --bg-butter: #fef9c3;
+
+      --purple: #9333ea;
+      --purple-soft: #c084fc;
+      --yellow: #facc15;
+      --yellow-soft: #fde047;
+      --orange: #fb923c;
+      --orange-deep: #f97316;
+
+      --ink: #2a183b;
+      --ink-muted: #5c4673;
+      --card: #ffffff;
+      --border: #e9d5ff;
+      --shadow-pop: 0 12px 28px rgba(147, 51, 234, 0.12);
     }
 
     * {
@@ -23,520 +32,537 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.6;
+      background:
+        radial-gradient(circle at 10% 10%, var(--bg-lavender) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, var(--bg-butter) 0%, transparent 40%),
+        radial-gradient(circle at 80% 85%, var(--bg-peach) 0%, transparent 45%),
+        var(--bg-cream);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--purple-light);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    a:hover {
-      color: #ffffff;
-    }
-
     .container {
-      max-width: 1080px;
+      width: 100%;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 18px;
     }
 
-    header {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top right, var(--accent-glow), transparent 55%);
+    /* Animated Color-Shifting Buttons (Empowered-style) */
+    @keyframes colorShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(124, 58, 237, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      color: var(--purple-light);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      color: var(--purple-light);
-    }
-
-    .subtitle {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      max-width: 760px;
-      margin-bottom: 24px;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
+    .btn-playful {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--purple);
-      color: #ffffff;
-      border: 1px solid var(--purple);
-    }
-
-    .btn-primary:hover {
-      background-color: #6d28d9;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--purple-light);
-      background-color: var(--surface-elevated);
-    }
-
-    main {
-      padding: 52px 0 72px;
-    }
-
-    .section-label {
-      color: var(--purple-light);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 32px;
-    }
-
-    .projects-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-    }
-
-    @media (max-width: 860px) {
-      .project-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .project-media {
-      background: var(--surface-elevated);
-      border-right: 1px solid var(--border);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
       justify-content: center;
-      gap: 14px;
-    }
-
-    @media (max-width: 860px) {
-      .project-media {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-    }
-
-    .project-media img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .flow-preview {
-      background: #13101c;
-      border: 1px solid #352c52;
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .flow-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(42, 24, 59, 0.1);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    @media (max-width: 520px) {
-      .flow-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .btn-playful.primary {
+      background: linear-gradient(120deg, var(--purple-soft), var(--yellow), var(--orange), var(--purple));
+      background-size: 300% 300%;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(42, 24, 59, 0.25);
     }
 
-    .flow-box {
-      background: #211c32;
-      border: 1px solid #43346b;
-      border-radius: 8px;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #e9d5ff;
+    .btn-playful:hover,
+    .btn-playful:focus-visible {
+      transform: translateY(-3px) scale(1.03);
+      color: #ffffff;
+      border-color: #ffffff;
+      background: linear-gradient(90deg, #a855f7, #facc15, #fb923c, #c084fc, #f97316, #a855f7);
+      background-size: 320% 320%;
+      animation: colorShift 2.6s ease-in-out infinite;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.35);
+      text-shadow: 0 1px 3px rgba(42, 24, 59, 0.35);
     }
 
-    .flow-box span {
-      display: block;
-      font-size: 0.65rem;
-      color: #a78bfa;
-      margin-bottom: 2px;
+    .btn-playful:active {
+      transform: scale(0.97);
     }
 
-    .pill-row {
+    /* Top Nav */
+    .topbar {
+      padding: 18px 0 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-pop);
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, var(--purple), var(--orange-deep), #eab308);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+    /* Hero */
+    header.hero {
+      padding: 52px 0 38px;
+      text-align: center;
     }
 
-    .pill-saved { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
-    .pill-applied { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
-    .pill-interview { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
-
-    .spec-box {
-      background: #13101c;
-      border: 1px solid #352c52;
-      border-radius: 12px;
-      padding: 18px;
-      border-left: 3px solid var(--purple);
-    }
-
-    .spec-box .kicker {
-      font-size: 0.7rem;
+    .pill-sticker {
+      display: inline-block;
+      background: var(--bg-butter);
+      color: #854d0e;
+      border: 2px solid var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--purple-light);
-      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 4px 0 rgba(250, 204, 21, 0.45);
     }
 
-    .spec-box h4 {
-      font-size: 1.08rem;
-      color: #fff;
-      margin: 4px 0 6px;
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      color: var(--ink);
     }
 
-    .spec-box p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin: 0;
+    .hero h1 .rainbow-word {
+      background: linear-gradient(90deg, #9333ea, #f59e0b, #fb923c, #a855f7);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: colorShift 4.5s ease-in-out infinite;
     }
 
-    .project-body {
-      padding: 32px;
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Interactive Vibe / Filter Strip */
+    .filter-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 32px;
+    }
+
+    .filter-chip {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: linear-gradient(90deg, var(--purple-soft), var(--yellow-soft), var(--orange));
+      background-size: 280% 280%;
+      animation: colorShift 2.8s ease-in-out infinite;
+      border-color: #ffffff;
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* Showcase Cards */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      padding-bottom: 48px;
+    }
+
+    .design-card {
+      min-width: 0;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-pop);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
     }
 
-    .project-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .design-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange);
+    }
+
+    .card-top-purple { background: linear-gradient(135deg, #ede9fe, #fae8ff); }
+    .card-top-yellow { background: linear-gradient(135deg, #fef9c3, #ffedd5); }
+    .card-top-orange { background: linear-gradient(135deg, #ffedd5, #f3e8ff); }
+
+    .card-visual {
+      padding: 18px;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px dashed rgba(147, 51, 234, 0.22);
+    }
+
+    .card-visual img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(42, 24, 59, 0.12);
+    }
+
+    .visual-emoji {
+      font-size: 3.8rem;
+      filter: drop-shadow(0 6px 12px rgba(42, 24, 59, 0.18));
+    }
+
+    .card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .card-kicker {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--purple-light);
+      padding: 4px 10px;
+      border-radius: 999px;
       margin-bottom: 6px;
     }
 
-    .project-body h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #ffffff;
+    .kicker-purple { background: #f3e8ff; color: #7e22ce; }
+    .kicker-yellow { background: #fef08a; color: #854d0e; }
+    .kicker-orange { background: #fed7aa; color: #9a3412; }
+
+    .card-content h3 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 6px;
     }
 
-    .project-body p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
+    .card-content p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
     }
 
-    .case-details {
-      list-style: none;
-      margin-bottom: 20px;
-    }
-
-    .case-details li {
-      font-size: 0.89rem;
-      color: var(--text);
-      padding-left: 16px;
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .case-details li::before {
-      content: "•";
-      color: var(--purple-light);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
-    }
-
-    .tags {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-top: 4px;
     }
 
-    .tag {
-      background: rgba(124, 58, 237, 0.14);
-      color: var(--purple-light);
-      border: 1px solid rgba(167, 139, 250, 0.25);
-      font-size: 0.76rem;
-      font-weight: 600;
+    .mini-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 999px;
+      background: #faf5ff;
+      color: #6b21a8;
+      border: 1px solid #e9d5ff;
     }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    /* Interactive Color Palette Toy Box */
+    .palette-section {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      margin-bottom: 52px;
+      box-shadow: var(--shadow-pop);
+      text-align: center;
+    }
+
+    .palette-section h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .palette-section p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .color-pill {
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 16px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(42, 24, 59, 0.08);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .color-pill:hover {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    .copy-toast {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #9333ea;
+      min-height: 20px;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 48px;
+      border-top: 2px dashed var(--border);
+      padding: 28px 0 44px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--purple);
+      font-weight: 800;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <nav class="topbar">
     <div class="container">
-      <div class="badge">Product Designer (UX/UI) &bull; Front-End Builder</div>
-      <h1>Erica Sanford</h1>
-      <p class="subtitle">
-        Product designer taking digital web apps from user flows and low-fi wireframes through reusable component systems to live, responsive HTML, CSS, and JavaScript. Grounded in UX certification, psychology, game design, and computer science.
+      <div class="nav-inner">
+        <span class="brand-tag">Hex &bull; Product &amp; Visual Design</span>
+        <div class="nav-links">
+          <a class="btn-playful" href="index.html">&larr; Main Portfolio</a>
+          <a class="btn-playful primary" href="mailto:esanford1412@gmail.com">Say Hi!</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="pill-sticker">Pastel Studio &bull; Zero Cookie-Cutter Layouts</span>
+      <h1>Designing Products That Feel <span class="rainbow-word">Bright, Human &amp; Fun</span></h1>
+      <p>
+        Not every project needs a dark theme! Here’s a look at my playful, approachable side—turning complex workflows, learning tools, and small-business ideas into colorful, easy-to-use experiences.
       </p>
-      <div class="hero-links">
-        <a class="btn btn-primary" href="#projects">View Product Case Studies &darr;</a>
-        <a class="btn btn-secondary" href="job-tracker-case-study.html">UX Process Case Study</a>
-        <a class="btn btn-secondary" href="index.html">Marketing Portfolio</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/erica-sanford-master-of-games14/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-secondary" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
+      <div class="hero-actions">
+        <a class="btn-playful primary" href="#work">Explore Projects &darr;</a>
+        <a class="btn-playful" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-playful" href="https://www.linkedin.com/in/erica-sanford-master-of-games14/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </header>
 
-  <main id="projects" class="container">
-    <div class="section-label">Selected Product Design Work</div>
-    <h2 class="section-title">UX Flows, Interactive Web Apps &amp; Design Systems</h2>
+  <main id="work" class="container">
 
-    <div class="projects-grid">
-
-      <!-- PROJECT 01: UX/UI CASE STUDY -->
-      <article class="project-card">
-        <div class="project-media">
-          <div class="flow-preview">
-            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#a78bfa; font-weight:700;">4-Step Product Flow Concept</div>
-            <div class="flow-row">
-              <div class="flow-box"><span>01</span>Upload Resume</div>
-              <div class="flow-box"><span>02</span>Match Check</div>
-              <div class="flow-box"><span>03</span>Edit Gaps</div>
-              <div class="flow-box"><span>04</span>Save &amp; Track</div>
-            </div>
-            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#a78bfa; font-weight:700; margin-top:4px;">Status Pill Components</div>
-            <div class="pill-row">
-              <span class="status-pill pill-saved">Saved</span>
-              <span class="status-pill pill-applied">Applied</span>
-              <span class="status-pill pill-interview">Interview</span>
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-kicker">01 &bull; UX/UI Process Case Study (Concept)</div>
-            <h3>Pathwise: AI Resume Match &amp; Job-Search Tracker Flow</h3>
-            <p>
-              End-to-end UX/UI case study tackling job-seeker burnout and cluttered spreadsheets—covering problem framing, a 4-step user flow, low-fi wireframe to high-fi UI comparison, component system, and iteration notes after feedback.
-            </p>
-            <ul class="case-details">
-              <li><strong>Problem to Flow:</strong> Streamlined resume matching and status tracking into 4 clear steps to cut decision fatigue.</li>
-              <li><strong>Wireframe &rarr; High-Fi UI:</strong> Documented structural layout decisions before applying color tokens and typography hierarchy.</li>
-              <li><strong>Iteration After Feedback:</strong> Collapsed multi-step desktop filters into a single mobile chip row for thumb-reach comfort.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">User Flows</span>
-              <span class="tag">Wireframes</span>
-              <span class="tag">Design Systems</span>
-              <span class="tag">Usability Iteration</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="job-tracker-case-study.html">Read Full UX Case Study &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 02: EEVEELUTION-DEX & CODENAME: BTS -->
-      <article class="project-card">
-        <div class="project-media">
-          <div class="spec-box">
-            <div class="kicker">Live Deployed Web Applications</div>
-            <h4>Interactive UI, Filtering &amp; State Persistence</h4>
-            <p>Built from scratch with semantic HTML5, CSS Grid/Flexbox, Canvas 2D, and vanilla JavaScript—featuring mobile-first breakpoints, touch/hover parity, and <code>localStorage</code> persistence.</p>
-          </div>
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-kicker">02 &bull; Live Interactive Web Apps &amp; Front-End QA</div>
-            <h3>Eeveelution-Dex &amp; Codename: BTS</h3>
-            <p>
-              Two live, mobile-responsive web products demonstrating reusable card components, instant category filtering, client-side state saving, and accessible motion and focus controls.
-            </p>
-            <ul class="case-details">
-              <li><strong>Eeveelution-Dex:</strong> Dual-mode tracker with custom HTML5 Canvas 2D elemental particle effects and WCAG-aligned motion controls.</li>
-              <li><strong>Codename: BTS:</strong> Dark-mode catalog and hub with dynamic JS filtering, persistent engagement counters, and custom vector branding.</li>
-              <li><strong>Cross-Device QA:</strong> Tested and debugged layout spacing, focus states, and edge cases across desktop and mobile viewports.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">HTML5 / CSS3 / JS</span>
-              <span class="tag">Component UI</span>
-              <span class="tag">localStorage</span>
-              <span class="tag">WCAG-Aligned</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">Eeveelution-Dex Live &rarr;</a>
-              <a class="btn btn-secondary" href="https://hexagani.github.io/Codename-BTS/" target="_blank" rel="noopener">Codename: BTS Live &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 03: EMPOWERED & EMPOWERED BOUTIQUE -->
-      <article class="project-card">
-        <div class="project-media">
-          <div class="spec-box" style="border-left-color:#c81d4e;">
-            <div class="kicker" style="color:#ff8fb1;">Client Web &amp; Visual System</div>
-            <h4>Empowered &amp; Empowered Boutique</h4>
-            <p>Unified color, typography, and multi-tab storefront architecture keeping navigation and visual hierarchy consistent across mobile and desktop.</p>
-          </div>
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-kicker">03 &bull; Client Design System &amp; Multi-Tab Web Build</div>
-            <h3>Empowered &amp; Empowered Boutique</h3>
-            <p>
-              Designed and coded client storefronts for a small business wellness and crystal brand, focusing on clear product categorization, high-contrast CTAs, and consistent cross-screen styling.
-            </p>
-            <ul class="case-details">
-              <li><strong>Information Architecture:</strong> Organized candles, crystals, bracelets, and hair essentials into clean, scannable tabs.</li>
-              <li><strong>Consistent Visual Tokens:</strong> Applied one bold crimson-and-purple palette and responsive card layout across every screen.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">Figma</span>
-              <span class="tag">Responsive UI</span>
-              <span class="tag">Design Tokens</span>
-              <span class="tag">HTML/CSS</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="https://hexagani.github.io/Empowered/" target="_blank" rel="noopener">Empowered Live &rarr;</a>
-              <a class="btn btn-secondary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Empowered Boutique &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 04: COOKIE JAR VISUAL SYSTEM (NO BROKEN FALLBACK NOTE) -->
-      <article class="project-card">
-        <div class="project-media">
-          <img src="images/token-board.jpg" alt="Cookie Jar Token Collection Board" />
-          <img src="images/character-tokens.jpg" alt="30 Custom Character and Prop Reward Tokens" />
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-kicker">04 &bull; Low-Text UX &amp; Visual Communication System</div>
-            <h3>Visual Token Economy &amp; Reward Collection Board</h3>
-            <p>
-              A low-text, high-clarity progress tracking system and 30-piece modular token library designed for early learners (ages 3&ndash;5) and iterated from daily real-world observation at Centria Autism.
-            </p>
-            <ul class="case-details">
-              <li><strong>Low-Cognitive-Load UI:</strong> Paired numeric progress slots (<code>1&ndash;20</code>) with color-coded reward tiers so users track goals instantly without reading dense instructions.</li>
-              <li><strong>Observation-Driven Iteration:</strong> Adjusted cutout sizing and visual contrast based on daily caregiver and learner feedback.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">Accessibility</span>
-              <span class="tag">Visual Systems</span>
-              <span class="tag">User Observation</span>
-              <span class="tag">Illustrator</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
+    <div class="filter-strip" role="group" aria-label="Filter projects by style">
+      <button class="filter-chip active" data-filter="all" type="button">All Vibes</button>
+      <button class="filter-chip" data-filter="illustration" type="button">Illustration &amp; UX</button>
+      <button class="filter-chip" data-filter="web" type="button">Interactive Web</button>
+      <button class="filter-chip" data-filter="branding" type="button">Brand &amp; Storefronts</button>
     </div>
+
+    <section class="showcase-grid" id="showcase-grid">
+
+      <!-- CARD 1: Cookie Jar Token Board -->
+      <article class="design-card" data-category="illustration">
+        <div class="card-visual card-top-yellow">
+          <img src="images/token-board.jpg" alt="Cookie Jar Token Board" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🍪✨</span>';" />
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-yellow">Low-Text UX &bull; Early Learners</span>
+            <h3>Cookie Jar Reward System</h3>
+            <p>A joyful 20-slot visual progress board and 30 custom character tokens crafted so young learners (ages 3–5) can celebrate milestones without heavy reading.</p>
+          </div>
+          <div>
+            <div class="tag-row">
+              <span class="mini-tag">Adobe Illustrator</span>
+              <span class="mini-tag">Gamified UX</span>
+              <span class="mini-tag">Print &amp; Cut</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: Eeveelution Dex -->
+      <article class="design-card" data-category="web">
+        <div class="card-visual card-top-purple">
+          <img src="images/eeveelution-dex.jpg" alt="Eeveelution Dex Interactive Directory" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🌈🎮</span>';" />
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-purple">Interactive Directory &bull; 3D UI</span>
+            <h3>Eeveelution Dex</h3>
+            <p>A mobile-first interactive evolution companion featuring elemental particle effects, crisp color coding, and instant filtering—zero cluttered menus.</p>
+          </div>
+          <div>
+            <div class="tag-row" style="margin-bottom: 14px;">
+              <span class="mini-tag">HTML / CSS / JS</span>
+              <span class="mini-tag">Canvas 2D</span>
+              <span class="mini-tag">Responsive</span>
+            </div>
+            <a class="btn-playful primary" href="https://hexagani.github.io/Eeveelution-Dex/" target="_blank" rel="noopener">Open Live App &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: Empowered Boutique -->
+      <article class="design-card" data-category="branding">
+        <div class="card-visual card-top-orange">
+          <span class="visual-emoji">🕯️💜</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <span class="card-kicker kicker-orange">Small Business &bull; E-Commerce</span>
+            <h3>Empowered by Krissy</h3>
+            <p>A bold, high-personality storefront bringing hair care, soy candles, bracelets, and future crystal drops together under one unified brand with an animated color-shifting logo.</p>
+          </div>
+          <div>
+            <div class="tag-row" style="margin-bottom: 14px;">
+              <span class="mini-tag">Brand Strategy</span>
+              <span class="mini-tag">CSS Animation</span>
+              <span class="mini-tag">Order Bag</span>
+            </div>
+            <a class="btn-playful primary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Preview Boutique &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Interactive Pastel Palette Playground -->
+    <section class="palette-section">
+      <h2>Playful Palette Playground</h2>
+      <p>Tap any swatch below to copy the exact hex code from this page’s purple, yellow &amp; orange pastel system.</p>
+      <div class="swatch-strip">
+        <button class="color-pill" type="button" data-hex="#C084FC" style="background:#c084fc; color:#ffffff;">Lavender<br>#C084FC</button>
+        <button class="color-pill" type="button" data-hex="#9333EA" style="background:#9333ea; color:#ffffff;">Royal Berry<br>#9333EA</button>
+        <button class="color-pill" type="button" data-hex="#FEF08A" style="background:#fef08a; color:#713f12;">Butter Yellow<br>#FEF08A</button>
+        <button class="color-pill" type="button" data-hex="#FACC15" style="background:#facc15; color:#422006;">Sunny Gold<br>#FACC15</button>
+        <button class="color-pill" type="button" data-hex="#FED7AA" style="background:#fed7aa; color:#7c2d12;">Soft Peach<br>#FED7AA</button>
+        <button class="color-pill" type="button" data-hex="#FB923C" style="background:#fb923c; color:#ffffff;">Tangerine<br>#FB923C</button>
+      </div>
+      <div id="copy-toast" class="copy-toast" aria-live="polite"></div>
+    </section>
+
   </main>
 
   <footer>
     <div class="container">
-      <p>Erica Sanford &bull; Product Designer (UX/UI) &amp; Front-End Builder &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
+      <p>Erica Sanford (Hex) &bull; Pastel Product Design Showcase &bull; <a href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a></p>
     </div>
   </footer>
+
+  <script>
+    // Filter Chips
+    const chips = document.querySelectorAll(".filter-chip");
+    const cards = document.querySelectorAll(".design-card");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+
+    // Copy Hex Swatches
+    const toast = document.getElementById("copy-toast");
+    document.querySelectorAll(".color-pill").forEach((pill) => {
+      pill.addEventListener("click", async () => {
+        const hex = pill.dataset.hex;
+        try {
+          await navigator.clipboard.writeText(hex);
+          toast.textContent = `Copied ${hex} to your clipboard! ✨`;
+        } catch {
+          toast.textContent = `Selected ${hex}!`;
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

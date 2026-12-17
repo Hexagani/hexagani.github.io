@@ -166,7 +166,7 @@
 
     .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-    /* SMOOTH "DAY IN THE LIFE AS A RBT" ANIMATION */
+    /* "Day in the life as a RBT😭" ANIMATION (9-second clean loop) */
     .rbt-card-wrap {
       margin: 18px 0 38px;
       text-align: center;
@@ -174,10 +174,10 @@
 
     .chase-stage {
       position: relative;
-      height: 190px;
+      height: 224px;
       border-radius: 24px;
       border: 3px solid var(--purple-soft);
-      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 72%, #d8b4fe 72%, #c084fc 100%);
+      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 72%, #a855f7 72%, #7e22ce 100%);
       overflow: hidden;
       box-shadow: var(--shadow-pop);
     }
@@ -186,20 +186,20 @@
       position: absolute;
       top: 10px;
       left: 16px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #6b21a8;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       padding: 4px 12px;
       border-radius: 999px;
       border: 1.5px solid #d8b4fe;
-      z-index: 6;
+      z-index: 8;
     }
 
     .rbt-actor {
       position: absolute;
-      bottom: 34px;
+      bottom: 62px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -217,108 +217,151 @@
       color: var(--ink);
       border: 2.5px solid #2a183b;
       border-radius: 14px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 900;
       white-space: nowrap;
-      margin-bottom: 8px;
       box-shadow: 3px 3px 0 #2a183b;
     }
 
-    /* Adult RBT (Black woman) */
+    .rbt-kid {
+      left: 14%;
+      z-index: 4;
+      animation: kidSequence 9s ease-in-out infinite;
+    }
+
+    .kid-bubble-1,
+    .kid-bubble-2 {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+
+    .kid-bubble-1 { animation: kidSpeakOne 9s ease-in-out infinite; }
+    .kid-bubble-2 { animation: kidSpeakTwo 9s ease-in-out infinite; }
+
     .rbt-adult {
-      left: 58%;
-      animation: adultReact 6s ease-in-out infinite;
+      left: 62%;
       z-index: 3;
+      animation: adultReact 9s ease-in-out infinite;
     }
 
     .adult-bubble {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
       opacity: 0;
-      animation: adultSpeak 6s ease-in-out infinite;
+      animation: adultSpeak 9s ease-in-out infinite;
     }
 
-    /* Kid (Black child) */
-    .rbt-kid {
-      left: 14%;
-      animation: kidApproachBonk 6s ease-in-out infinite;
-      z-index: 4;
-    }
-
-    .kid-bubble {
-      opacity: 0;
-      animation: kidSpeak 6s ease-in-out infinite;
-    }
-
-    /* Bonk burst */
     .bonk-burst {
       position: absolute;
-      top: 46px;
-      left: 54%;
+      top: 56px;
+      left: 58%;
       font-size: 1.05rem;
       font-weight: 900;
       color: #ea580c;
       background: #fef08a;
       border: 2.5px solid #2a183b;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 12px;
       box-shadow: 3px 3px 0 #2a183b;
       opacity: 0;
       transform: scale(0.4) rotate(-10deg);
-      animation: bonkShow 6s ease-in-out infinite;
-      z-index: 5;
+      animation: bonkShow 9s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    .rbt-purple-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      z-index: 7;
     }
 
     .rbt-caption {
-      margin-top: 10px;
-      font-size: 0.98rem;
+      font-size: clamp(0.88rem, 2.5vw, 1.15rem);
       font-weight: 900;
-      color: #7e22ce;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #fef08a, #fb923c, #ffffff, #fde047, #f9a8d4, #fef08a);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(8px);
+      animation:
+        colorShift 2.4s ease-in-out infinite,
+        captionReveal 9s ease-in-out infinite;
     }
 
-    @keyframes kidApproachBonk {
-      0%, 10%   { transform: translateX(0) rotate(0deg); }
-      32%, 52%  { transform: translateX(180px) rotate(0deg); }
-      60%       { transform: translateX(230px) translateY(-10px) rotate(14deg); } /* BONK! */
-      70%       { transform: translateX(190px) rotate(-6deg); }
-      88%, 100% { transform: translateX(0) rotate(0deg); }
+    @keyframes kidSequence {
+      0%, 49%   { left: 14%; transform: translateY(0) rotate(0deg); opacity: 1; }
+      54%       { left: 53%; transform: translateY(-10px) rotate(12deg); opacity: 1; }
+      58%       { left: 50%; transform: translateY(0) rotate(-6deg); opacity: 1; }
+      70%       { left: 115%; transform: translateY(-8px) rotate(8deg); opacity: 1; }
+      71%, 94%  { left: 115%; opacity: 0; }
+      95%, 100% { left: 14%; opacity: 1; }
     }
 
-    @keyframes kidSpeak {
-      0%, 10%   { opacity: 0; transform: translateY(6px) scale(0.85); }
-      16%, 40%  { opacity: 1; transform: translateY(0) scale(1); }
-      46%, 100% { opacity: 0; transform: translateY(-4px) scale(0.9); }
+    @keyframes kidSpeakOne {
+      0%, 2%    { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
+      5%, 16%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      19%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
     }
 
     @keyframes adultSpeak {
-      0%, 30%   { opacity: 0; transform: translateY(6px) scale(0.85); }
-      36%, 56%  { opacity: 1; transform: translateY(0) scale(1); }
-      62%, 100% { opacity: 0; transform: translateY(-4px) scale(0.9); }
+      0%, 17%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
+      20%, 35%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      38%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
+    }
+
+    @keyframes kidSpeakTwo {
+      0%, 36%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); }
+      39%, 50%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      53%, 100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.9); }
     }
 
     @keyframes adultReact {
-      0%, 56%   { transform: rotate(0deg) translateY(0); }
-      61%       { transform: rotate(18deg) translateY(-12px); } /* gets bonked */
-      69%       { transform: rotate(-10deg) translateY(0); }
-      78%, 100% { transform: rotate(0deg) translateY(0); }
+      0%, 52%   { transform: rotate(0deg) translateY(0); }
+      55%       { transform: rotate(20deg) translateY(-14px); }
+      60%       { transform: rotate(-10deg) translateY(0); }
+      65%, 100% { transform: rotate(0deg) translateY(0); }
     }
 
     @keyframes bonkShow {
-      0%, 57%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-      61%, 74%  { opacity: 1; transform: scale(1.1) rotate(6deg); }
-      80%, 100% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+      0%, 52%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+      55%, 64%  { opacity: 1; transform: scale(1.12) rotate(6deg); }
+      68%, 100% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+    }
+
+    @keyframes captionReveal {
+      0%, 66%   { opacity: 0; transform: translateY(8px); }
+      72%, 93%  { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; transform: translateY(8px); }
     }
 
     @media (max-width: 600px) {
-      .rbt-adult { left: 60%; }
-      .rbt-kid { left: 6%; }
-      @keyframes kidApproachBonk {
-        0%, 10%   { transform: translateX(0) rotate(0deg); }
-        32%, 52%  { transform: translateX(100px) rotate(0deg); }
-        60%       { transform: translateX(140px) translateY(-10px) rotate(14deg); }
-        70%       { transform: translateX(105px) rotate(-6deg); }
-        88%, 100% { transform: translateX(0) rotate(0deg); }
+      .rbt-kid { left: 8%; }
+      .rbt-adult { left: 66%; }
+      .speech-bubble { font-size: 0.7rem; padding: 5px 8px; }
+      @keyframes kidSequence {
+        0%, 49%   { left: 8%; transform: translateY(0) rotate(0deg); opacity: 1; }
+        54%       { left: 52%; transform: translateY(-10px) rotate(12deg); opacity: 1; }
+        58%       { left: 48%; transform: translateY(0) rotate(-6deg); opacity: 1; }
+        70%       { left: 118%; transform: translateY(-8px) rotate(8deg); opacity: 1; }
+        71%, 94%  { left: 118%; opacity: 0; }
+        95%, 100% { left: 8%; opacity: 1; }
       }
-      .speech-bubble { font-size: 0.7rem; padding: 4px 8px; }
     }
 
     /* Filter Chips */
@@ -351,12 +394,18 @@
       transform: translateY(-2px);
     }
 
-    /* Showcase Cards */
+    /* Clean 2x2 Showcase Grid */
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
       padding-bottom: 42px;
+    }
+
+    @media (max-width: 720px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .design-card {
@@ -561,7 +610,7 @@
 
   <header class="hero">
     <div class="container">
-      <span class="pill-sticker">Pastel Studio &bull; Zero Cookie-Cutter Layouts</span>
+      <span class="pill-sticker">Color Outside the Lines &bull; Playful UX &amp; Code</span>
       <h1>Designing Products That Feel <span class="rainbow-word">Bright, Creative &amp; Fun</span></h1>
       <p>
         From low-text learning aids and wireframes to bold storefronts and interactive mini-games—here’s the playful side of how I build.
@@ -579,10 +628,11 @@
     <!-- DAY IN THE LIFE AS A RBT ANIMATION -->
     <div class="rbt-card-wrap">
       <div class="chase-stage" aria-label="Day in the life as a RBT animation">
-        <span class="chase-label">day in the life as a RBT😭</span>
+        <span class="chase-label">Day in the life as a RBT😭</span>
 
         <div class="rbt-actor rbt-kid">
-          <div class="speech-bubble kid-bubble">I want to go to the gym</div>
+          <div class="speech-bubble kid-bubble-1">I want to go to the gym</div>
+          <div class="speech-bubble kid-bubble-2">girl I said gym</div>
           <span class="rbt-emoji" aria-hidden="true">🧒🏾</span>
         </div>
 
@@ -592,8 +642,11 @@
         </div>
 
         <div class="bonk-burst" aria-hidden="true">BONK! 💫</div>
+
+        <div class="rbt-purple-banner">
+          <span class="rbt-caption">These kids are gonna be the death of me lawddd!!</span>
+        </div>
       </div>
-      <p class="rbt-caption">These kids are gonna be the death of me lawddd!!</p>
     </div>
 
     <div id="work" class="filter-strip" role="group" aria-label="Filter projects by style">
@@ -626,7 +679,7 @@
       <!-- Card 2 -->
       <article class="design-card" data-category="illustration">
         <div class="card-visual card-top-purple">
-          <span class="visual-emoji">🧗🏾‍♀️✅</span>
+          <img src="images/climbing-guide.jpg" alt="Safe-Play Climbing Guide" onerror="this.outerHTML='<span class=&quot;visual-emoji&quot;>🧗🏾‍♀️✅</span>';" />
         </div>
         <div class="card-content">
           <div>
@@ -682,25 +735,6 @@
               <span class="mini-tag">Order Bag</span>
             </div>
             <a class="btn-playful primary" href="https://hexagani.github.io/empowered-boutique/" target="_blank" rel="noopener">Preview Boutique &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 5 -->
-      <article class="design-card" data-category="branding">
-        <div class="card-visual card-top-yellow">
-          <span class="visual-emoji">📐🛍️</span>
-        </div>
-        <div class="card-content">
-          <div>
-            <span class="card-kicker kicker-yellow">Wireframing &bull; Shopify UX</span>
-            <h3>Mobile Storefront Wireframes</h3>
-            <p>Low-fidelity flow mapping for product filtering, sticky shopping bags, and friction-free mobile checkouts designed for future Shopify store launches.</p>
-          </div>
-          <div class="tag-row">
-            <span class="mini-tag">Figma</span>
-            <span class="mini-tag">User Flows</span>
-            <span class="mini-tag">Shopify Ready</span>
           </div>
         </div>
       </article>
@@ -806,7 +840,6 @@
       const h1 = 26 + Math.random() * 20;
       obstacles.push({ x: startX, y: GROUND_Y - h1, w: w1, h: h1, scored: false });
 
-      // 45% chance to spawn a double-up square right behind it!
       if (Math.random() < 0.45) {
         const gap = 145 + Math.random() * 55;
         const w2 = 22 + Math.random() * 12;
@@ -860,13 +893,11 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Ground
       ctx.fillStyle = "#c084fc";
       ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
       ctx.fillStyle = "#2a183b";
       ctx.fillRect(0, GROUND_Y, canvas.width, 3);
 
-      // Player
       ctx.fillStyle = "#9333ea";
       ctx.strokeStyle = "#2a183b";
       ctx.lineWidth = 3;
@@ -880,7 +911,6 @@
       ctx.fillStyle = "#2a183b";
       ctx.fillRect(player.x + 21, player.y + 10, 3, 4);
 
-      // Obstacles
       ctx.fillStyle = "#fb923c";
       obstacles.forEach((ob) => {
         ctx.beginPath();
@@ -921,7 +951,6 @@
         spawnWave(canvas.width + 40);
       }
 
-      // Collision check
       for (const ob of obstacles) {
         const hit =
           player.x + 5 < ob.x + ob.w &&

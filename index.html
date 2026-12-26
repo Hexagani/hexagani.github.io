@@ -194,11 +194,11 @@
 
     .project-media img {
       width: 100%;
-      max-height: 360px;
+      max-height: 340px;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #13101c;
+      background: #ffffff;
     }
 
     .media-pair {
@@ -213,32 +213,14 @@
       max-height: none;
       height: auto;
       object-fit: contain;
-      background: #ffffff;
     }
 
-    /* Project 01 Screenshots + Fallback Card */
+    /* Visual Artifact 0: Empowered Performance Campaign Preview */
     .campaign-artifact {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .campaign-shots {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .campaign-shots img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 12px;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      gap: 14px;
     }
 
     .ad-mini-preview {
@@ -678,6 +660,7 @@
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#case-studies">Explore Case Studies &darr;</a>
+        <a class="btn btn-secondary" href="product-design.html">Product Design (UX/UI) &rarr;</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/erica-sanford-master-of-games14/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-secondary" href="https://github.com/hexagani" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-secondary" href="mailto:esanford1412@gmail.com">esanford1412@gmail.com</a>
@@ -695,23 +678,15 @@
       <article class="project-card">
         <div class="project-media">
           <div class="campaign-artifact">
-            <!-- Renders your uploaded screenshots from images/ automatically if present -->
-            <div class="campaign-shots" id="campaignShots">
-              <img src="images/empowered-meta-ads.png" alt="Empowered Meta Ad Creative Suite (4:5 Feed, 9:16 Story & Motion)" onerror="this.style.display='none'; checkCampaignFallback();" />
-              <img src="images/empowered-email-responsive.png" alt="Empowered Responsive Desktop & Mobile Email Campaign" onerror="this.style.display='none'; checkCampaignFallback();" />
-            </div>
-
-            <!-- Fallback / Companion Funnel Card -->
-            <div class="ad-mini-preview" id="campaignFallbackCard">
+            <div class="ad-mini-preview">
               <div class="ad-mini-top">
                 <span class="ad-mini-brand">Empowered</span>
                 <span class="ad-mini-badge">Meta 4:5 + 9:16 + Motion</span>
               </div>
               <h4>Good Energy, Delivered to Your Door.</h4>
               <p>Hand-poured candles, rose quartz &amp; amethyst bracelets, and everyday hair essentials crafted for daily self-care rituals.</p>
-              <a class="ad-mini-cta" href="empowered-campaign.html" target="_blank" rel="noopener">Open Interactive Specimens &rarr;</a>
+              <span class="ad-mini-cta">Shop the Collection &rarr;</span>
             </div>
-
             <div class="funnel-strip">
               <div class="funnel-step">
                 <strong>01 &bull; Meta Ads</strong>
@@ -749,7 +724,7 @@
               <span class="tag">Figma &amp; HTML/CSS</span>
             </div>
             <div class="btn-row">
-              <a class="btn btn-primary" href="empowered-campaign.html" target="_blank" rel="noopener">View Live Ad &amp; Email Page &rarr;</a>
+              <a class="btn btn-primary" href="empowered-campaign.html" target="_blank" rel="noopener">View Ad &amp; Email Specimens &rarr;</a>
             </div>
           </div>
         </div>
@@ -764,6 +739,7 @@
           </div>
           <div id="token-fallback" class="project-placeholder" style="display:none;">
             <strong>Cookie Jar Token Board &amp; 30-Piece Token Library</strong>
+            <span>Save your board and token images in an <code>images/</code> folder as <code>token-board.jpg</code> and <code>character-tokens.jpg</code>.</span>
           </div>
         </div>
         <div class="project-body">
@@ -959,22 +935,6 @@
   </footer>
 
   <script>
-    function checkCampaignFallback() {
-      const imgs = document.querySelectorAll("#campaignShots img");
-      const anyVisible = Array.from(imgs).some(img => img.style.display !== "none");
-      if (anyVisible) {
-        document.getElementById("campaignFallbackCard").style.display = "none";
-      }
-    }
-
-    window.addEventListener("load", () => {
-      const imgs = document.querySelectorAll("#campaignShots img");
-      const loadedCount = Array.from(imgs).filter(img => img.complete && img.naturalWidth > 0).length;
-      if (loadedCount > 0) {
-        document.getElementById("campaignFallbackCard").style.display = "none";
-      }
-    });
-
     const slides = [
       {
         pill: "Slide 01 / 03 • Narrative Hook",
